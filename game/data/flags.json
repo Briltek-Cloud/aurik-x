@@ -10,6 +10,6 @@
   "feedback": true,
   "requireSignIn": true,
   "allowedParents": ["https://aurikprime.com", "https://www.aurikprime.com", "https://*.lovable.app"],
-  "signInUrl": "https://aurikprime.com/simulator",
+  "signInUrl": "https://aurikprime.com/aurik-x/app",
   "playerToggles": ["music", "voice", "captions", "waypointArrow", "equipmentTags"]
 }

@@ -38,7 +38,7 @@ export const FlagsSchema = obj({
   waypointArrow: bool(true, 'flags.waypointArrow'), equipmentTags: bool(true, 'flags.equipmentTags'),
   dust: bool(true, 'flags.dust'), grass: bool(true, 'flags.grass'), bloom: bool(true, 'flags.bloom'),
   feedback: bool(true, 'flags.feedback'), requireSignIn: bool(true, 'flags.requireSignIn'),
-  allowedParents: fb(z.array(z.string()), ['https://aurikprime.com', 'https://www.aurikprime.com'], 'flags.allowedParents'), signInUrl: str('https://aurikprime.com/simulator', 'flags.signInUrl'),
+  allowedParents: fb(z.array(z.string()), ['https://aurikprime.com', 'https://www.aurikprime.com'], 'flags.allowedParents'), signInUrl: str('https://aurikprime.com/aurik-x/app', 'flags.signInUrl'),
   playerToggles: fb(z.array(z.string()), ['music', 'voice', 'captions'], 'flags.playerToggles'),
 });
 export type Flags = z.infer<typeof FlagsSchema>;
