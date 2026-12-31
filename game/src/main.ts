@@ -17,7 +17,7 @@ import { movementSystem } from './systems/movement';
 import { cameraSystem } from './systems/camera';
 import { plantSystem, interactionSystem, startFault, log } from './systems/plant';
 import { visualsSystem } from './systems/visuals';
-import { initAudio, setMusic, setVoice } from './systems/audio';
+import { initAudio, setMusic, setVoice, setPlant, setPlantLevel } from './systems/audio';
 import { setupHud, hudSystem } from './ui/hud';
 import { loadSettings, setupSettingsUI } from './ui/settings';
 import { setupFeedback, flushQueue, setupCrashReports } from './ui/feedback';
@@ -50,12 +50,12 @@ async function boot() {
   const player = world.add({ id: 'player', object3d: op, player: { speed: difficulty.walkSpeed, run: 1.5, rig } }) as Game['player'];
   const colliders = [...world.entities.flatMap((e) => e.colliders ?? []), ...scenery.colliders];
 
-  const g: Game = { stage, scene: stage.scene, camera: stage.camera, scenario, difficulty, flags, theme, settings, quality, shift: createShift(scenario), player, camYaw: 0, colliders, action: null, shot, paused: false, fps: 60, version: VERSION, animateScenery: scenery.animate };
+  const g: Game = { stage, scene: stage.scene, camera: stage.camera, scenario, difficulty, flags, theme, settings, quality, shift: createShift(scenario), player, camYaw: 0, colliders, action: null, shot, paused: false, speed: 1, fps: 60, version: VERSION, animateScenery: scenery.animate };
   (window as any).__aurikx.game = g;
 
   setupHud(g);
-  setupSettingsUI(settings, flags, (k) => { if (k === 'music') setMusic(settings.music); if (k === 'voice') setVoice(settings.voice); if (k === 'difficulty') Object.assign(g.difficulty, structuredClone(difficulties[settings.difficulty])); }, () => g.shift.running || g.shift.over);
-  setMusic(settings.music); setVoice(settings.voice);
+  setupSettingsUI(settings, flags, (k) => { if (k === 'music') setMusic(settings.music); if (k === 'voice') setVoice(settings.voice); if (k === 'plantSounds') setPlant(settings.plantSounds); if (k === 'difficulty') Object.assign(g.difficulty, structuredClone(difficulties[settings.difficulty])); }, () => g.shift.running || g.shift.over);
+  setMusic(settings.music); setVoice(settings.voice); setPlant(settings.plantSounds);
   setupFeedback(g); setupCrashReports(g); flushQueue();
   // pause: button, P / Esc, and automatically when the player switches app or tab
   const setPaused = (on: boolean) => { if (!g.shift.running || g.shift.over) on = false; g.paused = on; $('paused').classList.toggle('on', on); bus.emit(on ? 'shift.paused' : 'shift.resumed'); };
@@ -63,6 +63,11 @@ async function boot() {
   addEventListener('keydown', (e) => { const a = document.activeElement; if (a && /TEXTAREA|INPUT|SELECT/.test(a.tagName)) return; if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') setPaused(!g.paused); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) setPaused(true); });
   for (const id of ['feedback', 'settings']) new MutationObserver(() => { if ($(id).classList.contains('on')) setPaused(true); }).observe($(id), { attributes: true, attributeFilter: ['class'] });
+  // fast-forward 1x / 2x / 4x; switches back to 1x when a fault starts, and is locked while one is active
+  const faultActive = () => g.shift.faults.some((f) => f.startedAt != null && f.fixedAt == null);
+  const showSpeed = () => { $('mSpeed').textContent = g.speed === 1 ? '▶▶' : `▶▶ ${g.speed}×`; $('mSpeed').classList.toggle('on', g.speed > 1); };
+  $('mSpeed').onclick = () => { if (faultActive() || !g.shift.running) { g.speed = 1; } else g.speed = g.speed === 1 ? 2 : g.speed === 2 ? 4 : 1; showSpeed(); };
+  bus.on('fault.started', () => { g.speed = 1; showSpeed(); });
   const input = createInput($('c') as HTMLCanvasElement, () => g.action?.run());
   if (params.get('dev') === '1') import('./ui/devpanel').then((m) => m.setupDevPanel(g));
 
@@ -84,7 +89,8 @@ async function boot() {
   function frame() {
     const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
     try {
-      if (!g.paused) { plantSystem(g, dt); movementSystem(g, input, dt); } cameraSystem(g, dt); interactionSystem(g); visualsSystem(g, dt, t); hudSystem(g);
+      if (!g.paused) { plantSystem(g, dt * g.speed); movementSystem(g, input, dt); }
+      setPlantLevel(g.paused ? 0 : g.shift.air); cameraSystem(g, dt); interactionSystem(g); visualsSystem(g, dt, t); hudSystem(g);
       stage.render(dt);
     } catch (e) { console.error('[aurikx] frame error', e); }
     frames++; fpsT += dt;

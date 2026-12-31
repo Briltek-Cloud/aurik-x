@@ -44,3 +44,8 @@ Newest at the bottom. Owner: Tekena.
 - **Orientation:** made for landscape on phones; no "turn your phone sideways" message.
 - **Crash reports:** yes, because they cost nothing. The game sends one automatic report per session (error, device type, game version; no personal data) through the same feedback path, and it shows up in the daily review.
 - **Pause:** players can pause mid-shift (pause button, P or Esc). The shift also pauses by itself when the player switches app or tab, or opens Feedback or Settings.
+- **Fast-forward:** 1× / 2× / 4×; drops back to 1× when a fault starts and is locked while one is active. No slow motion.
+- **Plant sounds:** pump/blower hum and aeration bubbling that follow the blower, plus a repeating two-tone alarm while a fault is active; "Plant sounds and alarms" can be switched off in Settings.
+- **Closing mid-shift:** the shift starts over (shifts are short); no mid-shift save.
+- **Replays:** unlimited shifts (they run on the player's phone and cost almost nothing). Only AI features (debrief, questions) are limited, by credits.
+- **Student edition:** verify students the standard way other student editions do (to be designed: school email and/or student ID check, renewed yearly).

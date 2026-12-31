@@ -3,10 +3,10 @@ import type { Settings } from '../core/game';
 import type { Flags } from '../core/config';
 import { difficulties, DIFFICULTY_ORDER } from '../core/data';
 const KEY = 'aurikx.settings';
-const LABELS: Record<string, string> = { music: 'Music', voice: "Tekena's voice", captions: 'Coach captions', waypointArrow: 'Waypoint arrow', equipmentTags: 'Equipment labels' };
+const LABELS: Record<string, string> = { plantSounds: 'Plant sounds and alarms', music: 'Music', voice: "Tekena's voice", captions: 'Coach captions', waypointArrow: 'Waypoint arrow', equipmentTags: 'Equipment labels' };
 
 export function loadSettings(flags: Flags): Settings {
-  const base: Settings = { music: flags.music, voice: flags.voice, captions: flags.captions, waypointArrow: flags.waypointArrow, equipmentTags: flags.equipmentTags, difficulty: 'operator' };
+  const base: Settings = { plantSounds: true, music: flags.music, voice: flags.voice, captions: flags.captions, waypointArrow: flags.waypointArrow, equipmentTags: flags.equipmentTags, difficulty: 'operator' };
   try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k of Object.keys(base)) if (typeof saved[k] === typeof (base as any)[k]) (base as any)[k] = saved[k]; } catch { /* storage unavailable */ }
   if (!difficulties[base.difficulty]) base.difficulty = 'operator';
   return base;
