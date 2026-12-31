@@ -27,11 +27,13 @@ npm run serve      # http://localhost:8080
 ```
 Open `?q=low|med|high` to force a quality level.
 
-## Current status (31 Dec 2026)
-- ✅ Plan, offer and pricing approved (Student free, Professional $15/month)
-- ✅ World chosen: Savanna Day (red Tanzanian earth, acacias)
-- ✅ Vertical slice: one Process shift (blower trip, lime blockage), third-person operator, arrow controls, HUD, shift report, Tekena voice lines, calm generative music
-- ⏭️ Next: real 3D models (props, operator), sound effects, website embed + credits, Process stage full release
+## Current status
+**v0.4.0 · pilot (1 Jan 2027).** Playable inside aurikprime.com/aurik-x/app for signed-in Prime members and verified students.
+- Leach plant day shift and night shift (night unlocks after mastering the blower trip), real time-of-day lighting.
+- Guided first shift, male/female operator the player names, Starter/Operator/Expert, pause, fast-forward, plant sounds and alarms, Tekena's voice and calm music.
+- Challenges that unlock with mastery, achievements, shift report and share card; results saved with their game version.
+- In-game feedback and automatic crash reports; a daily review of every comment, and nothing ships without Tekena's approval.
+- How it works: docs/architecture.md · everything in the game: docs/game-catalog.md · decisions: docs/decisions.md · challenges: docs/challenges.md.
 
 ## Rules
 - Everything for Aurik X lives here. No Aurik X work only in chats, artifacts or Lovable.
