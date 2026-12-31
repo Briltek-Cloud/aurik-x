@@ -48,4 +48,4 @@ Newest at the bottom. Owner: Tekena.
 - **Plant sounds:** pump/blower hum and aeration bubbling that follow the blower, plus a repeating two-tone alarm while a fault is active; "Plant sounds and alarms" can be switched off in Settings.
 - **Closing mid-shift:** the shift starts over (shifts are short); no mid-shift save.
 - **Replays:** unlimited shifts (they run on the player's phone and cost almost nothing). Only AI features (debrief, questions) are limited, by credits.
-- **Student edition:** verify students the standard way other student editions do (to be designed: school email and/or student ID check, renewed yearly).
+- **Student edition:** verified the standard way (like GitHub Student Pack and JetBrains): a school email confirmed by link (academic domains auto-approve), or an uploaded proof of enrolment (dated student ID, enrolment letter, fee receipt or portal screenshot) reviewed by an admin. Valid 12 months, then verify again. Uploaded documents are private and deleted after review. Aurik X access = active Prime OR verified student.
