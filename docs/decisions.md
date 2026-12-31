@@ -22,3 +22,22 @@ Newest at the bottom. Owner: Tekena.
 - **Feedback validation:** Claude criticises and validates every request (real bug or real gap?) before any fix; Tekena reviews a daily list and approves before anything is implemented; Claude confirms after. Replaces the earlier auto-ship idea (00:36).
 - **Built v0.2.0** (component architecture, settings checker, difficulty levels, settings menu, in-game feedback, sign-in gate, tests, gated deploy with release tags). Website: sign-in card on /aurik-x/app, game handshake (member id + first name only), table `aurikx_feedback` (10 per member per hour). Daily feedback review scheduled at 06:59 EAT; nothing ships without Tekena's approval.
 - **Player name in game = a nickname the member chooses** (not their real or first name). Asked for on first play, changeable in their profile (00:48).
+
+## 1 Jan 2027 · design review with Tekena (voice)
+- **Scores and certificates:** for personal progress only, so light score checks are enough (no heavy anti-cheat).
+- **Accuracy:** the game is labelled "teaching model only". Claude reviews every number against published sources, and the sources are shown in the game.
+- **Old scores:** kept forever and tagged with the game version they were played on; leaderboards reset each season.
+- **Minimum phone:** mid-range from the last ~4 years (about 4 GB RAM, Android 10+ or iPhone XR+). First load under ~20 MB.
+- **Connection drops:** the shift keeps running offline; the result is saved on the phone and synced when back online. Internet needed only to sign in and to sync.
+- **Player analytics:** anonymous counts of where players struggle (e.g. "80% missed the blower fault"), no identities, feed the daily review; mention in the privacy policy.
+- **Test group:** Tekena has about ten miners/students to play first before the public launch.
+- **Repo:** stays public until Tekena pays for GitHub Team.
+- **Shift report free for all; AI debrief:** one free per day for students, covered by monthly credits for Prime, credits after that.
+- **Next gold-chain stage:** later; architecture first.
+- **Admin screen:** Tekena can change settings himself (colours, fault timings, etc.), with one-click Undo to any earlier version.
+- **Hosting:** GitHub Pages is enough (~5,000 new players a month); move to Cloudflare Pages if ever needed.
+- **First shift:** a guided tutorial with Tekena's voice walking through each control.
+- **Languages:** English only for now; French and Swahili later.
+- **Access:** no free preview. Prime required, except students, who keep free access.
+- **Leaderboard and in-game name:** a nickname the player chooses.
+- **Membership ends:** progress and badges are kept for when they return.
