@@ -13,3 +13,7 @@ Newest at the bottom. Owner: Tekena.
 - **Repository:** Briltek-Cloud/aurik-x (private) holds everything; all Aurik X work goes through it.
 - **Hosting:** GitHub Pages, auto-deploy on every push via GitHub Actions. Repo made PUBLIC for now (owner choice, card unavailable); make private again after upgrading to GitHub Team. Live: https://briltek-cloud.github.io/aurik-x/
 - **Website:** game embedded full screen at aurikprime.com/simulator/app (Start button, Exit button).
+
+## 1 Jan 2027
+- **Owner rules recorded** (docs/rules.md): web-first and light, full capability, component architecture, full control via data, feedback loop with fast safe updates, never break the game.
+- **Proposed** (awaiting go): architecture.md (ECS + data files + events + tests) and feedback-loop.md.
