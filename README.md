@@ -1,6 +1,6 @@
 # Aurik X
 
-**The gold value chain simulator by Aurik Prime.** Practise running a gold operation — Find, Mine, Process, Recover, Value — in a realistic 3D world in the browser, guided by Tekena's voice.
+**The gold value chain simulator by Aurik Prime.** Practise running a gold operation — Exploration, Mining, Processing, Refining, Marketing — in a realistic 3D world in the browser, guided by Tekena's voice.
 
 This repository is the **single source of truth for Aurik X**: the plan, decisions, research, media, prototypes and the game itself. Every Aurik X request or update goes to and through this repo.
 

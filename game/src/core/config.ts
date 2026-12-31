@@ -69,7 +69,7 @@ export type FaultSpec = z.infer<typeof Fault>;
 const Goal = z.object(
 { id: z.string(), text: z.string(), fault: z.string().optional(), finalRecovery: z.number().optional() });
 export const ScenarioSchema = obj({
-  id: str('leach-day-shift', 'scenario.id'), title: str('Leach plant · Day shift', 'scenario.title'), area: str('Process · Day shift', 'scenario.area'),
+  id: str('leach-day-shift', 'scenario.id'), title: str('Leach plant · Day shift', 'scenario.title'), area: str('Processing · Day shift', 'scenario.area'),
   intro: str('', 'scenario.intro'), clockHours: num(12, 'scenario.clockHours', 1, 24), startHour: num(6, 'scenario.startHour', 0, 24),
   requires: fb(z.array(z.string()), [], 'scenario.requires'),
   playerStart: fb(z.object({ x: z.number(), z: z.number(), facing: z.number() }), { x: 0, z: 22, facing: Math.PI }, 'scenario.playerStart'),

@@ -1,7 +1,7 @@
 {
   "id": "leach-night-shift",
   "title": "Leach plant · Night shift",
-  "area": "Process · Night shift",
+  "area": "Processing · Night shift",
   "intro": "Night shift at the leach plant. It gets dark fast: use the floodlights, the tags and the gauges to keep the gold dissolving until dawn.",
   "clockHours": 12,
   "playerStart": {

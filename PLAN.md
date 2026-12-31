@@ -4,7 +4,7 @@
 
 ## Summary
 
-Aurik X is one browser simulator for the whole gold value chain (Find, Mine, Process, Recover, Value). People pick a stage or the full chain, run a shift, fix faults and get scored, guided by Tekena’s own voice. It runs on Aurik AI credits, so Prime members use their monthly credits and others top up.
+Aurik X is one browser simulator for the whole gold value chain (Exploration, Mining, Processing, Refining, Marketing). People pick a stage or the full chain, run a shift, fix faults and get scored, guided by Tekena’s own voice. It runs on Aurik AI credits, so Prime members use their monthly credits and others top up.
 
 - **First release:** the Process stage, a leach-train shift, 2D flowsheet, phone and desktop, voice guide on.
 - **Working prototype:** [Aurik X layout](https://claude.ai/artifact/XZdyobLvNaSEfGqMK6UPBs) (tagged equipment, live panels, faults, trends, shift report).
@@ -20,7 +20,7 @@ Aurik X closes every gap the competitors leave open: it runs on a cheap phone, t
 |---|---|---|
 | Needs a PC, console or VR rig | All five | Runs in any browser; installs on Android; works offline after first load; low-data mode for weak networks |
 | Fun but not accurate | Oil Refinery, Gold Mining Simulator | Teaching model built from published equations and plant ranges; a “Why?” button on every number shows the science and source |
-| Only one slice of the chain | Gold Mining Simulator (gravel only) | Five stages (Find, Mine, Process, Recover, Value) plus a full-chain mode; vat leach and tank (CIL) plants |
+| Only one slice of the chain | Gold Mining Simulator (gravel only) | Five stages (Exploration, Mining, Processing, Refining, Marketing) plus a full-chain mode; vat leach and tank (CIL) plants |
 | No teaching, only playing | All three games | Tekena’s voice coach, hints by difficulty, Aurik AI debrief, and a link from every mistake to the matching lesson and skill |
 | Nothing to show afterwards | All five | Aurik skill badges with a public verify page, shift history and a printable skills record (an Aurik record, not a government licence) |
 | No money view | Nucleares, enterprise tools | Every shift shows gold recovered, reagent and power cost, and profit; a plant economics mode for owners and investors |
@@ -90,11 +90,11 @@ One simulator, one setup screen, the same five stages as the Aurik Chain. Each s
 
 | Stage | What players practise | Example faults |
 |---|---|---|
-| Find | Sampling, grade estimate, buy or walk away | Bad sample, salted material, fool’s gold |
-| Mine | Ore vs waste, dilution, haulage | Pit-wall movement, truck breakdown |
-| Process | Leach control: lime and pH, cyanide, oxygen, grind, time | Blower trip, lime blockage, leak into bund |
-| Recover | Carbon, elution, tailings losses | Worn screen, carbon fines, poor strip |
-| Value | Weighing, assay, purity, price, sale | Wrong scale, purity dispute, price swing |
+| Exploration | Sampling, grade estimate, buy or walk away | Bad sample, salted material, fool’s gold |
+| Mining | Ore vs waste, dilution, haulage | Pit-wall movement, truck breakdown |
+| Processing | Leach control: lime and pH, cyanide, oxygen, grind, time | Blower trip, lime blockage, leak into bund |
+| Refining | Carbon, elution, tailings losses | Worn screen, carbon fines, poor strip |
+| Marketing | Weighing, assay, purity, price, sale | Wrong scale, purity dispute, price swing |
 
 **Shift loop:**
 
@@ -148,7 +148,7 @@ The simulator uses a simplified teaching model built from published equations an
 | Leach kinetics | First order in unleached gold | [Model of gold leaching in cyanide](https://es.scribd.com/document/302742563/15A-Mathematical-Model-of-the-Leaching-of-Gold-in-Cyanide-Solutions) |
 | Carbon adsorption | dq/dt = k(K·C − q), k about 0.027 per hour | [Fleming and Nicol, CIP circuit design](https://core.ac.uk/download/77139732.pdf) |
 
-Still to research and add: vat-leach percolation and cycle times, cyanide consumption by copper and sulphide minerals, elution and electrowinning yields, and sampling-error behaviour for the Find stage.
+Still to research and add: vat-leach percolation and cycle times, cyanide consumption by copper and sulphide minerals, elution and electrowinning yields, and sampling-error behaviour for the Exploration stage.
 
 ## Technology and architecture
 
@@ -176,11 +176,11 @@ These came out of the layout prototype. Tekena decides each one; Claude builds t
 - [ ] **3D:** 2D flowsheet first with a 3D Aurik Prime Farm walkaround later, or 3D sooner.
 - [ ] **Sound:** alarm sounds and plant noise, besides the voice guide.
 - [ ] **Languages:** add French and Swahili now or after launch.
-- [ ] **Next stage after Process:** Recover, Value, Find or Mine.
+- [ ] **Next stage after Processing:** Refining, Marketing, Exploration or Mining.
 - [ ] **Credit prices:** credits per shift, per debrief and per full-chain run.
 
 ## Roadmap and next steps
 
-_Roadmap diagram: Plan → Process MVP → Go live → Recover → Value → Find → Mine → Full chain → 3D plant → Team seats._
+_Roadmap diagram: Plan → Processing MVP → Go live → Refining → Marketing → Exploration → Mining → Full chain → 3D plant → Team seats._
 
 Nothing is built until Tekena says go. After that, each stage ships on its own and adds new shifts for players; dates get set once the open decisions above are answered.

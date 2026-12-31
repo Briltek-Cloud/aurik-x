@@ -6,7 +6,7 @@ _Generated from `game/data/` by `npm run catalog`. Do not edit by hand: change t
 
 | Layer | What it is | Where it lives |
 |---|---|---|
-| Stage | Part of the gold value chain (Find, Mine, Process, Recover, Value) | PLAN.md (only Process is playable) |
+| Stage | Part of the gold value chain (Exploration, Mining, Processing, Refining, Marketing) | `data/stages.json` (only Processing is playable) |
 | Scenario | One playable shift in a stage | `data/scenarios/*.json` |
 | Challenge | A fault the player must diagnose and fix | scenario › faults |
 | Equipment | Things in the world, built from prefabs | scenario › entities |
