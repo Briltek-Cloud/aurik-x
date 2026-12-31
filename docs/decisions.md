@@ -11,3 +11,4 @@ Newest at the bottom. Owner: Tekena.
 - **World:** Savanna Day (red Tanzanian earth, acacias, blue sky).
 - **Slice approved ("perfect")**, then added: calm background music, voice-overs, arrow controls.
 - **Repository:** Briltek-Cloud/aurik-x (private) holds everything; all Aurik X work goes through it.
+- **Hosting:** GitHub Pages from this private repo (Briltek-Cloud upgraded to GitHub Team). Auto-deploy on every push via GitHub Actions.

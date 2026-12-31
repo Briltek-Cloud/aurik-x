@@ -1,5 +1,7 @@
 # Deploying Aurik X
-1. Connect this repo to **Cloudflare Pages** — build command: `cd game && npm install && npm run build`; output: `game/dist`.
-2. Custom domain: **x.aurikprime.com** (CNAME in the domain DNS).
-3. Website: set the Aurik X embed URL in the Lovable project `src/config/aurikx.ts` → shows at aurikprime.com/simulator/app.
-4. Login, Prime status and credits: the website passes the session to the game via postMessage; the game reports finished shifts back.
+**Host: GitHub Pages** (owner decision, 31 Dec 2026), from this private repo on the GitHub Team plan.
+1. Every push to `main` that touches `game/` runs `.github/workflows/pages.yml`: it builds the game (`game/` → `npm run build` → `game/dist`) and publishes it.
+2. Address: `https://briltek-cloud.github.io/aurik-x/` (or a custom domain such as `x.aurikprime.com`, set in Settings → Pages).
+3. Website: the Lovable project's `src/config/aurikx.ts` holds this address; it shows at aurikprime.com/simulator/app.
+4. Later: login, Prime status and credits pass between the website and the game via postMessage.
+Note: the played game is public to anyone with the link; the source in this repo stays private.
