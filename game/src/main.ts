@@ -1,0 +1,90 @@
+// Aurik X boot: load data → check sign-in → build the world from prefabs → run the systems every frame.
+import * as THREE from 'three';
+import { theme, flags, difficulties, scenarios } from './core/data';
+import { issues } from './core/config';
+import { world } from './core/world';
+import { bus } from './core/events';
+import { pickQuality, params } from './core/quality';
+import type { Game } from './core/game';
+import { createStage } from './render/stage';
+import { makeMaterials } from './render/materials';
+import { buildFromSpec } from './prefabs';
+import { buildScenery } from './entities/scenery';
+import { buildOperator } from './entities/operator';
+import { createShift, tankSpecs } from './sim/shift';
+import { createInput } from './systems/input';
+import { movementSystem } from './systems/movement';
+import { cameraSystem } from './systems/camera';
+import { plantSystem, interactionSystem, startFault, log } from './systems/plant';
+import { visualsSystem } from './systems/visuals';
+import { initAudio, setMusic, setVoice } from './systems/audio';
+import { setupHud, hudSystem } from './ui/hud';
+import { loadSettings, setupSettingsUI } from './ui/settings';
+import { setupFeedback, flushQueue } from './ui/feedback';
+import { waitForSignIn, showGate } from './ui/gate';
+
+declare const __VERSION__: string;
+const VERSION = typeof __VERSION__ !== 'undefined' ? __VERSION__ : 'dev';
+const $ = (id: string) => document.getElementById(id)!;
+
+async function boot() {
+  if (issues.length) console.warn('[aurikx] data problems (safe defaults used):\n' + issues.join('\n'));
+  (window as any).__aurikx = { issues, version: VERSION, bus };
+  $('ver').textContent = VERSION;
+
+  const member = await waitForSignIn(flags);
+  if (!member) { showGate(flags); (window as any).__ready = 'gated'; return; }
+
+  const settings = loadSettings(flags);
+  const scenario = scenarios[params.get('scenario') || 'leach-day-shift'] ?? Object.values(scenarios)[0];
+  const difficulty = structuredClone(difficulties[settings.difficulty] ?? difficulties.operator);
+  const quality = pickQuality(); const shotParam = params.get('shot'); const shot = shotParam != null ? +shotParam : null;
+  const stage = createStage($('c') as HTMLCanvasElement, theme, flags, quality, shot != null);
+  const mat = makeMaterials(theme);
+
+  const warn = (m: string) => { issues.push(`scenario: ${m}`); console.warn('[aurikx]', m); };
+  for (const spec of scenario.entities) for (const e of buildFromSpec({ scene: stage.scene, mat, scenario }, spec, warn)) world.add(e);
+  const scenery = buildScenery(stage.scene, mat, stage.Q, flags, tankSpecs(scenario).map((t) => t.x));
+  const { op, rig } = buildOperator(stage.scene, theme);
+  op.position.set(scenario.playerStart.x, 0, scenario.playerStart.z); op.rotation.y = scenario.playerStart.facing;
+  const player = world.add({ id: 'player', object3d: op, player: { speed: difficulty.walkSpeed, run: 1.5, rig } }) as Game['player'];
+  const colliders = [...world.entities.flatMap((e) => e.colliders ?? []), ...scenery.colliders];
+
+  const g: Game = { stage, scene: stage.scene, camera: stage.camera, scenario, difficulty, flags, theme, settings, quality, shift: createShift(scenario), player, camYaw: 0, colliders, action: null, shot, fps: 60, version: VERSION, animateScenery: scenery.animate };
+  (window as any).__aurikx.game = g;
+
+  setupHud(g);
+  setupSettingsUI(settings, flags, (k) => { if (k === 'music') setMusic(settings.music); if (k === 'voice') setVoice(settings.voice); if (k === 'difficulty') Object.assign(g.difficulty, structuredClone(difficulties[settings.difficulty])); }, () => g.shift.running || g.shift.over);
+  setMusic(settings.music); setVoice(settings.voice);
+  setupFeedback(g); flushQueue();
+  const input = createInput($('c') as HTMLCanvasElement, () => g.action?.run());
+  if (params.get('dev') === '1') import('./ui/devpanel').then((m) => m.setupDevPanel(g));
+
+  $('who').textContent = member.name ? `Signed in as ${member.name}` : '';
+  $('again').onclick = () => location.reload();
+  const voices = [scenario.coach.intro.voice, scenario.coach.endGood.voice, scenario.coach.endRetry.voice, ...scenario.faults.flatMap((f) => [f.startCoach.voice, f.fixCoach.voice])].filter(Boolean) as string[];
+  $('start').onclick = () => {
+    initAudio(voices); $('intro').classList.remove('on'); g.shift.running = true; log(g, 'ok', 'Shift started'); bus.emit('shift.started');
+    setTimeout(() => bus.emit('coach', scenario.coach.intro), 600);
+  };
+
+  if (shot != null) { // test/screenshot mode: jump to a moment in the shift
+    $('intro').classList.remove('on'); g.shift.running = true; g.shift.t = shot;
+    for (const f of g.shift.faults) if (f.startedAt == null && f.spec.at * difficulty.faultTimeScale <= shot) startFault(g, f);
+    g.shift.tanks.forEach((k) => (k.o2 = 4.6)); if (g.shift.tanks[2]) g.shift.tanks[2].o2 = 3.9; op.position.set(-6, 0, 17); g.camYaw = 0.5;
+  }
+
+  const clock = new THREE.Clock(); let frames = 0, fpsT = 0, lowFps = 0;
+  function frame() {
+    const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+    try {
+      plantSystem(g, dt); movementSystem(g, input, dt); cameraSystem(g, dt); interactionSystem(g); visualsSystem(g, dt, t); hudSystem(g);
+      stage.render(dt);
+    } catch (e) { console.error('[aurikx] frame error', e); }
+    frames++; fpsT += dt;
+    if (fpsT > 2) { g.fps = frames / fpsT; frames = 0; fpsT = 0; if (g.fps < 26 && shot == null && ++lowFps >= 2 && stage.renderer.getPixelRatio() > .75) { stage.renderer.setPixelRatio(Math.max(.75, stage.renderer.getPixelRatio() - .25)); stage.composer?.setSize(innerWidth, innerHeight); lowFps = 0; } $('fps').textContent = `${Math.round(g.fps)} fps · ${quality} · ${VERSION}`; }
+    requestAnimationFrame(frame);
+  }
+  frame(); (window as any).__ready = true;
+}
+boot().catch((e) => { console.error(e); (window as any).__ready = 'error'; });

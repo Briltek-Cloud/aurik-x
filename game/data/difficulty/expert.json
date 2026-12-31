@@ -1,0 +1,1 @@
+{ "id": "expert", "label": "Expert", "shiftSeconds": 120, "faultTimeScale": 0.8, "o2DropFactor": 1.3, "phDropRate": 0.08, "hints": false, "waypointArrow": false, "tagPulse": false, "walkSpeed": 6, "scoring": { "recovery": 55, "safety": 5, "responseScale": 1.25 } }

@@ -1,4 +1,4 @@
-# Aurik X architecture (proposed, awaiting owner "go")
+# Aurik X architecture (built 1 Jan 2027, v0.2.0)
 
 ## Toolkit (all free)
 | Need | Library |
@@ -6,9 +6,9 @@
 | 3D engine | three.js r170 + addons (GLTFLoader, DRACOLoader, KTX2Loader, RGBELoader) |
 | Language and build | TypeScript + Vite (fast dev server, instant reload) |
 | Components (ECS) | Miniplex (entity–component–system) |
-| Physics and walking | Rapier (@dimforge/rapier3d-compat) + three-mesh-bvh |
+| Physics and walking | Simple circle/box colliders now (in `systems/movement.ts`); Rapier + three-mesh-bvh added when real 3D models, stairs or vehicles need them |
 | Visual effects | pmndrs postprocessing |
-| Device quality | detect-gpu (picks low / medium / high) |
+| Device quality | `core/quality.ts` (memory, cores, touch) + live frame-rate drop; detect-gpu later if needed |
 | Safe data | zod (checks every settings file, so a bad edit can't crash the game) |
 | Live tuning | lil-gui (developer panel to tweak any property while playing) |
 | Sound | WebAudio (music, effects) + Tekena voice files |
@@ -40,5 +40,26 @@ Objects announce what happens (`blower.tripped`, `ph.low`, `shift.ended`). Sound
 - GitHub Actions runs tests and phone/desktop screenshots before deploying. If anything fails, the live game is untouched.
 - Version tags for every release, so any change can be rolled back in one step.
 
-## Migration
-The current slice (one file) is refactored into this structure with the same look and gameplay, then new features are added as components.
+## Where things are
+```
+game/src/
+  main.ts              boot: data → sign-in check → build world → run systems every frame
+  core/                world (entities + components), events, config (settings checker), data loader, quality, game context
+  sim/shift.ts         pure chemistry, faults and scoring (unit-tested, no graphics)
+  render/              renderer, sky, lights, post effects; procedural textures and materials from theme.json
+  prefabs/index.ts     one builder per equipment type (bund, leachTank, tankTrain, blower, limeSilo, carbonColumns, goldRoom, drums, tailingsPond, stockpile)
+  entities/            terrain + vegetation, operator character
+  systems/             input, movement, camera, plant (faults + chemistry + interaction), visuals, audio
+  ui/                  hud, settings, feedback, sign-in gate, dev panel (?dev=1)
+game/tests/            sim.test.ts (Vitest), smoke.mjs (Playwright, desktop + phone)
+```
+## How to change things
+- Colour, light, fog, effects → `data/theme.json` (or tune live with `?dev=1`, then "copy values as JSON").
+- Move or add equipment → `data/scenarios/leach-day-shift.json` › entities.
+- New fault → add to › faults (which machine, when, alarm, button text, coach lines, score). No code needed.
+- Chemistry numbers → › chemistry. Difficulty → `data/difficulty/*.json`. Features on/off → `data/flags.json`.
+- New shift → copy the scenario file; open it with `?scenario=<file name>`.
+- New kind of equipment → a builder in `prefabs/index.ts`. New behaviour → a component in `core/world.ts` + a system.
+
+## Sign-in
+The game runs only inside the signed-in page on aurikprime.com: the page sends `{type:'aurikx-session', member}` by postMessage after the game sends `aurikx-ready`. Feedback goes back to the page (`aurikx-feedback`), which saves it for the member. Localhost runs without sign-in for development and tests. Note: while the repo and GitHub Pages are public this is a front-door check; full protection comes with private hosting.

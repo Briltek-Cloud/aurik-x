@@ -1,40 +1,49 @@
-name: Deploy Aurik X to GitHub Pages
+name: Test and deploy Aurik X
 on:
   push:
     branches: [main]
     paths: ['game/**', '.github/workflows/pages.yml']
   workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
+    inputs:
+      ref:
+        description: 'Release tag to (re)deploy, e.g. release-12 (leave empty for latest main)'
+        required: false
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
 jobs:
-  build:
+  test-build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: game
+    defaults: { run: { working-directory: game } }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ github.event.inputs.ref || github.sha }}' }
       - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build
+        with: { node-version: 20, cache: npm, cache-dependency-path: game/package-lock.json }
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests (data files, chemistry, scoring, safety net)
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Smoke test at 1440x900 and 390x844
+        run: npx playwright install --with-deps chromium && npm run smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: game/tests/out }
       - run: touch dist/.nojekyll
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with:
-          path: game/dist
+        with: { path: game/dist }
   deploy:
-    needs: build
+    needs: test-build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
-      - id: deployment
+      - uses: actions/configure-pages@v5
+      - id: d
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+        if: github.event.inputs.ref == ''
+      - name: Tag this release (for one-step rollback)
+        if: github.event.inputs.ref == ''
+        run: git tag "release-${{ github.run_number }}" && git push origin "release-${{ github.run_number }}"

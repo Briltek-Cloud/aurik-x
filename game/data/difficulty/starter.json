@@ -1,0 +1,1 @@
+{ "id": "starter", "label": "Starter", "shiftSeconds": 180, "faultTimeScale": 1.2, "o2DropFactor": 0.8, "phDropRate": 0.04, "hints": true, "waypointArrow": true, "tagPulse": true, "walkSpeed": 6, "scoring": { "recovery": 60, "safety": 5, "responseScale": 0.8 } }

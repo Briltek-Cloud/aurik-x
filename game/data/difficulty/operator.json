@@ -1,0 +1,1 @@
+{ "id": "operator", "label": "Operator", "shiftSeconds": 150, "faultTimeScale": 1.0, "o2DropFactor": 1.0, "phDropRate": 0.05, "hints": true, "waypointArrow": true, "tagPulse": true, "walkSpeed": 6, "scoring": { "recovery": 60, "safety": 5, "responseScale": 1 } }

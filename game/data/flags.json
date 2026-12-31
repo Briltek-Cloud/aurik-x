@@ -1,0 +1,15 @@
+{
+  "music": true,
+  "voice": true,
+  "captions": true,
+  "waypointArrow": true,
+  "equipmentTags": true,
+  "dust": true,
+  "grass": true,
+  "bloom": true,
+  "feedback": true,
+  "requireSignIn": true,
+  "allowedParents": ["https://aurikprime.com", "https://www.aurikprime.com", "https://*.lovable.app"],
+  "signInUrl": "https://aurikprime.com/simulator",
+  "playerToggles": ["music", "voice", "captions", "waypointArrow", "equipmentTags"]
+}

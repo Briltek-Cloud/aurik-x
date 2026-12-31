@@ -1,0 +1,14 @@
+{
+  "sky": { "top": "#4f86c6", "mid": "#b9d3e6", "horizon": "#f2d4a8", "sunGlow": 2.5 },
+  "fog": { "color": "#e3c9a6", "near": 90, "far": 380 },
+  "sun": { "color": "#ffe2b8", "intensity": 3.2, "direction": [55, 32, 40] },
+  "hemi": { "sky": "#dfeaff", "ground": "#8a4a28", "intensity": 0.55 },
+  "environmentIntensity": 0.4,
+  "materials": {
+    "soil": "#a4542c", "concrete": "#a39d92", "steel": "#d9d3c6", "rail": "#e8b23a", "pipe": "#3f78b5",
+    "motor": "#2e5f8f", "carbon": "#2a2b2c", "water": "#55767a", "leaf": "#5f7d34", "bark": "#4f3a28", "grass": "#c2a25a", "rock": "#8a6a52"
+  },
+  "operator": { "vest": "#f1c21b", "skin": "#5a3a28", "pants": "#2f3a2a", "hat": "#f4f4f2" },
+  "post": { "bloom": 0.35, "bloomThreshold": 0.92, "vignette": 0.42 },
+  "ui": { "gold": "#E8B23A", "ink": "#121211", "cream": "#F5F1E6", "warn": "#F08A3C", "ok": "#5BD08A" }
+}

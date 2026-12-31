@@ -17,3 +17,6 @@ Newest at the bottom. Owner: Tekena.
 ## 1 Jan 2027
 - **Owner rules recorded** (docs/rules.md): web-first and light, full capability, component architecture, full control via data, feedback loop with fast safe updates, never break the game.
 - **Proposed** (awaiting go): architecture.md (ECS + data files + events + tests) and feedback-loop.md.
+- **Go:** refactor the slice into the component architecture and build the feedback loop (00:32).
+- **Always signed in:** no one can play Aurik X without signing in (00:36).
+- **Feedback validation:** Claude criticises and validates every request (real bug or real gap?) before any fix; Tekena reviews a daily list and approves before anything is implemented; Claude confirms after. Replaces the earlier auto-ship idea (00:36).
