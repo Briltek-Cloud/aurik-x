@@ -54,7 +54,22 @@ export function createStage(canvas: HTMLCanvasElement, theme: Theme, flags: Flag
     sun.color.set(t.sun.color); sun.intensity = t.sun.intensity; hemi.intensity = t.hemi.intensity; scene.environmentIntensity = t.environmentIntensity;
     if (bloom) bloom.intensity = t.post.bloom; if (vignette) vignette.darkness = t.post.vignette;
   }
+  /** Light the world for an hour of the day (0..24) from theme.timeOfDay keyframes. Returns darkness 0..1. */
+  const cA = new THREE.Color(), cB = new THREE.Color();
+  function setTimeOfDay(hour: number, t: Theme = theme) {
+    const k = t.timeOfDay; if (!k.length) return 0;
+    let i = k.findIndex((x) => x.hour > hour); if (i <= 0) i = 1; const a = k[i - 1], b = k[i] ?? a; const f = b.hour === a.hour ? 0 : (hour - a.hour) / (b.hour - a.hour);
+    const mix = (x: string, y: string, out: THREE.Color) => out.copy(cA.set(x)).lerp(cB.set(y), f);
+    mix(a.top, b.top, skyU.top.value); mix(a.mid, b.mid, skyU.mid.value); mix(a.horizon, b.horizon, skyU.hor.value); mix(a.fog, b.fog, (scene.fog as THREE.Fog).color);
+    mix(a.sunColor, b.sunColor, sun.color); const lerp = (x: number, y: number) => x + (y - x) * f;
+    sun.intensity = lerp(a.sunIntensity, b.sunIntensity); hemi.intensity = lerp(a.hemiIntensity, b.hemiIntensity); scene.environmentIntensity = lerp(a.envIntensity, b.envIntensity); skyU.glow.value = lerp(a.glow, b.glow);
+    // the sun rises in the east (06:00), is overhead at noon and sets in the west (18:00)
+    const ang = ((hour - 6) / 12) * Math.PI, elev = Math.sin(ang);
+    sunOffset.set(Math.cos(ang) * 60, Math.max(4, elev * 70), 25); skyU.sunDir.value.copy(sunOffset).normalize(); if (elev < 0) skyU.sunDir.value.y = elev;
+    return Math.max(0, Math.min(1, 1 - hemi.intensity / 0.5));
+  }
+  const sunOffset = new THREE.Vector3().fromArray(theme.sun.direction as number[]);
   const render = (dt: number) => (composer ? composer.render(dt) : renderer.render(scene, camera));
-  return { renderer, scene, camera, sun, sunOffset: new THREE.Vector3().fromArray(theme.sun.direction as number[]), composer, render, applyTheme, Q };
+  return { renderer, scene, camera, sun, sunOffset, composer, render, applyTheme, setTimeOfDay, Q };
 }
 export type Stage = ReturnType<typeof createStage>;

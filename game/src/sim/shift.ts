@@ -22,7 +22,7 @@ export function createShift(sc: Scenario, enabledFaults?: string[]): Shift {
 }
 
 export function plantClock(s: Shift, sc: Scenario, d: Difficulty) {
-  const h = Math.min(s.t / d.shiftSeconds, 1) * sc.clockHours; const hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
+  const h = (sc.startHour + Math.min(s.t / d.shiftSeconds, 1) * sc.clockHours) % 24; const hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
   return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
 }
 
@@ -67,3 +67,6 @@ export function scoreShift(s: Shift, sc: Scenario, d: Difficulty) {
   const stars = score >= sc.stars.three ? 3 : score >= sc.stars.two ? 2 : 1;
   return { score, stars, recovery: rec, gold: s.gold, cost: s.cost, safe: s.hcn === 0, responses };
 }
+
+/** Hour of the day (0..24) right now in the shift. */
+export function hourOfDay(s: Shift, sc: Scenario, d: Difficulty) { return (sc.startHour + Math.min(s.t / d.shiftSeconds, 1) * sc.clockHours) % 24; }

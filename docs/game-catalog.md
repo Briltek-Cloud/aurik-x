@@ -85,6 +85,70 @@ You are the operator of a small gold leach plant in the Tanzanian bush. Keep the
 | feedGPerS | 0.65 |
 | cost | {"base":0.9,"air":0.35,"lime":0.15} |
 
+## Scenario: Leach plant · Night shift
+
+File `data/scenarios/leach-night-shift.json` · id `leach-night-shift` · 12 plant hours per shift.
+
+Night shift at the leach plant. It gets dark fast: use the floodlights, the tags and the gauges to keep the gold dissolving until dawn.
+
+### Challenges
+
+| # | Challenge | Machine | Starts at | What breaks | Alarm | Fix | Score | Unlocks after mastering |
+|---|---|---|---|---|---|---|---|---|
+| 1 | blower | AB-201 | 22 s | output drops to 25% | Tripped | Restart blower | up to 20 pts (−0.5/s) | open from the start |
+| 2 | lime | LF-301 | 78 s | output drops to 0% | Blocked | Clear lime feeder | up to 15 pts (−0.5/s) | blower |
+
+### Goals
+
+- Keep oxygen up in every tank
+- Keep pH above 10
+- Finish with recovery 88%+
+
+### Equipment
+
+| Prefab | Tag | Position (x, z) |
+|---|---|---|
+| bund | — | 0, 0 |
+| leachTank | LT-101 | -15, 0 |
+| leachTank | LT-102 | -5, 0 |
+| leachTank | LT-103 | 5, 0 |
+| leachTank | LT-104 | 15, 0 |
+| tankTrain | — | 0, 0 |
+| blower | AB-201 Air blower | -20, 15 |
+| limeSilo | Lime feeder | -32, 2 |
+| carbonColumns | Carbon columns | 30, -1.6 |
+| goldRoom | Gold room | 31, 14 |
+| drums | — | 25.4, 18.7 |
+| tailingsPond | — | 4, 30 |
+| stockpile | — | -36, 20 |
+
+### Chemistry (teaching model)
+
+| Setting | Value |
+|---|---|
+| o2Base | 2.2 |
+| o2Gain | 6 |
+| o2Rate | 0.35 |
+| weakStage | 2 |
+| weakPenalty | 2.2 |
+| phTarget | 10.6 |
+| phNoLime | 9 |
+| phRecoverRate | 0.25 |
+| cnNormal | 250 |
+| cnLowPh | 200 |
+| cnPhLimit | 9.6 |
+| cnRate | 0.2 |
+| o2Full | 7 |
+| rate | 0.012 |
+| xMax | 0.93 |
+| phSlow | 9.4 |
+| phSlowFactor | 0.55 |
+| phMid | 10.2 |
+| phMidFactor | 0.85 |
+| hcnPh | 9.5 |
+| feedGPerS | 0.65 |
+| cost | {"base":0.9,"air":0.35,"lime":0.15} |
+
 ## Progression
 
 A challenge is **mastered** after 2 passes with at least 2 stars. Mastering a challenge unlocks the ones that require it.

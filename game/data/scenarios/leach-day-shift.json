@@ -236,5 +236,7 @@
       "text": "Shift over. Check your report and try to respond faster next time.",
       "voice": "end-retry"
     }
-  }
+  },
+  "startHour": 6,
+  "requires": []
 }

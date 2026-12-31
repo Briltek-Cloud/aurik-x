@@ -29,6 +29,7 @@ export const ThemeSchema = obj({
   operator: obj({ vest: color('#f1c21b', 'operator.vest'), skin: color('#5a3a28', 'operator.skin'), pants: color('#2f3a2a', 'operator.pants'), hat: color('#f4f4f2', 'operator.hat') }),
   post: obj({ bloom: num(0.35, 'post.bloom', 0, 5), bloomThreshold: num(0.92, 'post.bloomThreshold', 0, 2), vignette: num(0.42, 'post.vignette', 0, 1) }),
   ui: fb(z.record(z.string()), {}, 'ui'),
+  timeOfDay: list(z.object({ hour: z.number().min(0).max(24), top: z.string(), mid: z.string(), horizon: z.string(), fog: z.string(), sunColor: z.string(), sunIntensity: z.number().min(0), hemiIntensity: z.number().min(0), envIntensity: z.number().min(0), glow: z.number().min(0) }), 'theme.timeOfDay'),
 });
 export type Theme = z.infer<typeof ThemeSchema>;
 
@@ -69,7 +70,8 @@ const Goal = z.object(
 { id: z.string(), text: z.string(), fault: z.string().optional(), finalRecovery: z.number().optional() });
 export const ScenarioSchema = obj({
   id: str('leach-day-shift', 'scenario.id'), title: str('Leach plant · Day shift', 'scenario.title'), area: str('Process · Day shift', 'scenario.area'),
-  intro: str('', 'scenario.intro'), clockHours: num(12, 'scenario.clockHours', 1, 24),
+  intro: str('', 'scenario.intro'), clockHours: num(12, 'scenario.clockHours', 1, 24), startHour: num(6, 'scenario.startHour', 0, 24),
+  requires: fb(z.array(z.string()), [], 'scenario.requires'),
   playerStart: fb(z.object({ x: z.number(), z: z.number(), facing: z.number() }), { x: 0, z: 22, facing: Math.PI }, 'scenario.playerStart'),
   bounds: num(70, 'scenario.bounds', 10, 300),
   entities: list(EntitySpec, 'scenario.entities'),

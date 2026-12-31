@@ -20,6 +20,7 @@ export function finishShift(g: Game, report: { score: number; stars: number; rec
     score: report.score, stars: report.stars, recovery: +report.recovery.toFixed(3), gold: +report.gold.toFixed(1), safe: report.safe, tutorial: g.hadTutorial,
     faults: g.shift.faults.map((f) => ({ id: f.spec.id, started: f.startedAt != null, fixed: f.fixedAt != null, seconds: f.startedAt != null && f.fixedAt != null ? +(f.fixedAt - f.startedAt).toFixed(1) : null })),
   };
+  if (g.shot != null) return { earned: [], newlyMastered: [], newlyUnlocked: [] }; // test mode: nothing is saved
   const out = recordResult(g.progress, r, g.scenario, progression, achievements.list);
   saveLocal(g.progress); send(r, g.progress).then((ok) => { if (!ok) Q.push(r); });
   return out;

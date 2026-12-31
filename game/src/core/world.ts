@@ -19,6 +19,7 @@ export type Entity = {
   tag?: { label: string; y: number; watchO2?: boolean; alarm?: string | null; el?: HTMLDivElement };
   interactable?: { radius: number; label: string; action: string; priority: number };
   spin?: { obj: THREE.Object3D; speed: number };
+  nightLight?: { light: THREE.PointLight; max: number; bulb?: THREE.Mesh };
   player?: { speed: number; run: number; rig: Record<string, THREE.Object3D> };
 };
 

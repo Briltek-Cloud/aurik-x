@@ -1,14 +1,158 @@
 {
-  "sky": { "top": "#4f86c6", "mid": "#b9d3e6", "horizon": "#f2d4a8", "sunGlow": 2.5 },
-  "fog": { "color": "#e3c9a6", "near": 90, "far": 380 },
-  "sun": { "color": "#ffe2b8", "intensity": 3.2, "direction": [55, 32, 40] },
-  "hemi": { "sky": "#dfeaff", "ground": "#8a4a28", "intensity": 0.55 },
+  "sky": {
+    "top": "#4f86c6",
+    "mid": "#b9d3e6",
+    "horizon": "#f2d4a8",
+    "sunGlow": 2.5
+  },
+  "fog": {
+    "color": "#e3c9a6",
+    "near": 90,
+    "far": 380
+  },
+  "sun": {
+    "color": "#ffe2b8",
+    "intensity": 3.2,
+    "direction": [
+      55,
+      32,
+      40
+    ]
+  },
+  "hemi": {
+    "sky": "#dfeaff",
+    "ground": "#8a4a28",
+    "intensity": 0.55
+  },
   "environmentIntensity": 0.4,
   "materials": {
-    "soil": "#a4542c", "concrete": "#a39d92", "steel": "#d9d3c6", "rail": "#e8b23a", "pipe": "#3f78b5",
-    "motor": "#2e5f8f", "carbon": "#2a2b2c", "water": "#55767a", "leaf": "#5f7d34", "bark": "#4f3a28", "grass": "#c2a25a", "rock": "#8a6a52"
+    "soil": "#a4542c",
+    "concrete": "#a39d92",
+    "steel": "#d9d3c6",
+    "rail": "#e8b23a",
+    "pipe": "#3f78b5",
+    "motor": "#2e5f8f",
+    "carbon": "#2a2b2c",
+    "water": "#55767a",
+    "leaf": "#5f7d34",
+    "bark": "#4f3a28",
+    "grass": "#c2a25a",
+    "rock": "#8a6a52"
   },
-  "operator": { "vest": "#f1c21b", "skin": "#5a3a28", "pants": "#2f3a2a", "hat": "#f4f4f2" },
-  "post": { "bloom": 0.35, "bloomThreshold": 0.92, "vignette": 0.42 },
-  "ui": { "gold": "#E8B23A", "ink": "#121211", "cream": "#F5F1E6", "warn": "#F08A3C", "ok": "#5BD08A" }
+  "operator": {
+    "vest": "#f1c21b",
+    "skin": "#5a3a28",
+    "pants": "#2f3a2a",
+    "hat": "#f4f4f2"
+  },
+  "post": {
+    "bloom": 0.35,
+    "bloomThreshold": 0.92,
+    "vignette": 0.42
+  },
+  "ui": {
+    "gold": "#E8B23A",
+    "ink": "#121211",
+    "cream": "#F5F1E6",
+    "warn": "#F08A3C",
+    "ok": "#5BD08A"
+  },
+  "timeOfDay": [
+    {
+      "hour": 0,
+      "top": "#05070f",
+      "mid": "#0b1020",
+      "horizon": "#1a1c28",
+      "fog": "#10131c",
+      "sunColor": "#9fb4ff",
+      "sunIntensity": 0.0,
+      "hemiIntensity": 0.12,
+      "envIntensity": 0.08,
+      "glow": 0.0
+    },
+    {
+      "hour": 5,
+      "top": "#0b1226",
+      "mid": "#28304a",
+      "horizon": "#6a5060",
+      "fog": "#3a3640",
+      "sunColor": "#ff9a6a",
+      "sunIntensity": 0.0,
+      "hemiIntensity": 0.18,
+      "envIntensity": 0.12,
+      "glow": 0.0
+    },
+    {
+      "hour": 6.5,
+      "top": "#3a64a8",
+      "mid": "#b9a8b8",
+      "horizon": "#f2a878",
+      "fog": "#d8a88a",
+      "sunColor": "#ffb07a",
+      "sunIntensity": 1.6,
+      "hemiIntensity": 0.4,
+      "envIntensity": 0.25,
+      "glow": 2.0
+    },
+    {
+      "hour": 9,
+      "top": "#4f86c6",
+      "mid": "#b9d3e6",
+      "horizon": "#f2d4a8",
+      "fog": "#e3c9a6",
+      "sunColor": "#ffe2b8",
+      "sunIntensity": 3.2,
+      "hemiIntensity": 0.55,
+      "envIntensity": 0.4,
+      "glow": 2.5
+    },
+    {
+      "hour": 15,
+      "top": "#4f86c6",
+      "mid": "#c2d6e4",
+      "horizon": "#f4d2a0",
+      "fog": "#e6c8a0",
+      "sunColor": "#ffd9a8",
+      "sunIntensity": 3.0,
+      "hemiIntensity": 0.55,
+      "envIntensity": 0.4,
+      "glow": 2.5
+    },
+    {
+      "hour": 17.5,
+      "top": "#3d5f9a",
+      "mid": "#d8a890",
+      "horizon": "#f88a4a",
+      "fog": "#d89a72",
+      "sunColor": "#ff9a5a",
+      "sunIntensity": 1.7,
+      "hemiIntensity": 0.38,
+      "envIntensity": 0.25,
+      "glow": 2.6
+    },
+    {
+      "hour": 19,
+      "top": "#0e1530",
+      "mid": "#30304a",
+      "horizon": "#7a4a50",
+      "fog": "#3a3240",
+      "sunColor": "#ff8a5a",
+      "sunIntensity": 0.0,
+      "hemiIntensity": 0.18,
+      "envIntensity": 0.12,
+      "glow": 0.0
+    },
+    {
+      "hour": 24,
+      "top": "#05070f",
+      "mid": "#0b1020",
+      "horizon": "#1a1c28",
+      "fog": "#10131c",
+      "sunColor": "#9fb4ff",
+      "sunIntensity": 0.0,
+      "hemiIntensity": 0.12,
+      "envIntensity": 0.08,
+      "glow": 0.0
+    }
+  ]
 }

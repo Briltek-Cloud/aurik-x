@@ -49,7 +49,15 @@ export const prefabs: Record<string, Builder> = {
     for (let x = x0; x <= x1 + .01; x += 10) mesh(new THREE.BoxGeometry(.3, 8, .3), mat.dark, x, 4, -5.6, scene);
     mesh(new THREE.CylinderGeometry(.32, .32, len - 6, 14), mat.pipe, mid, 9.6, -6.8, scene).rotation.z = Math.PI / 2;
     xs.forEach((x) => { mesh(new THREE.CylinderGeometry(.18, .18, 7.4, 10), mat.pipe, x, 6, -3.4, scene).rotation.x = .48; });
-    return [];
+    // floodlights on poles in front of the tanks (they come on as it gets dark)
+    const lights: Entity[] = [];
+    for (const [lx, lz] of [[x0 + 4, 9.5], [x1 - 4, 9.5], [mid, 13]]) {
+      mesh(new THREE.CylinderGeometry(.12, .15, 9, 8), mat.dark, lx, 4.5, lz, scene);
+      const bulb = mesh(new THREE.BoxGeometry(1, .4, .6), new THREE.MeshStandardMaterial({ color: 0xfff1d0, emissive: 0xfff1d0, emissiveIntensity: 0 }), lx, 9, lz, scene);
+      const light = new THREE.PointLight(0xffe6b8, 0, 45, 1.6); light.position.set(lx, 8.6, lz); scene.add(light);
+      lights.push({ prefab: 'floodlight', nightLight: { light, max: 140, bulb }, colliders: [{ kind: 'circle', x: lx, z: lz, r: .3 }] });
+    }
+    return lights;
   },
   blower({ scene, mat }, s) {
     const g = new THREE.Group(); g.position.set(s.x, 0, s.z); scene.add(g);

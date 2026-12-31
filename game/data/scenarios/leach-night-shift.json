@@ -1,0 +1,244 @@
+{
+  "id": "leach-night-shift",
+  "title": "Leach plant · Night shift",
+  "area": "Process · Night shift",
+  "intro": "Night shift at the leach plant. It gets dark fast: use the floodlights, the tags and the gauges to keep the gold dissolving until dawn.",
+  "clockHours": 12,
+  "playerStart": {
+    "x": 0,
+    "z": 22,
+    "facing": 3.14159
+  },
+  "bounds": 70,
+  "entities": [
+    {
+      "prefab": "bund",
+      "x": 0,
+      "z": 0,
+      "w": 46,
+      "d": 18,
+      "gap": 6
+    },
+    {
+      "prefab": "leachTank",
+      "id": "LT-101",
+      "label": "LT-101",
+      "x": -15,
+      "z": 0,
+      "stage": 0,
+      "x0": 0.28
+    },
+    {
+      "prefab": "leachTank",
+      "id": "LT-102",
+      "label": "LT-102",
+      "x": -5,
+      "z": 0,
+      "stage": 1,
+      "x0": 0.48
+    },
+    {
+      "prefab": "leachTank",
+      "id": "LT-103",
+      "label": "LT-103",
+      "x": 5,
+      "z": 0,
+      "stage": 2,
+      "x0": 0.64,
+      "watchO2": true
+    },
+    {
+      "prefab": "leachTank",
+      "id": "LT-104",
+      "label": "LT-104",
+      "x": 15,
+      "z": 0,
+      "stage": 3,
+      "x0": 0.76
+    },
+    {
+      "prefab": "tankTrain",
+      "x": 0,
+      "z": 0
+    },
+    {
+      "prefab": "blower",
+      "id": "AB-201",
+      "label": "AB-201 Air blower",
+      "x": -20,
+      "z": 15,
+      "role": "air"
+    },
+    {
+      "prefab": "limeSilo",
+      "id": "LF-301",
+      "label": "Lime feeder",
+      "x": -32,
+      "z": 2,
+      "role": "lime"
+    },
+    {
+      "prefab": "carbonColumns",
+      "id": "CC-401",
+      "label": "Carbon columns",
+      "x": 30,
+      "z": -1.6,
+      "count": 3
+    },
+    {
+      "prefab": "goldRoom",
+      "id": "GR-501",
+      "label": "Gold room",
+      "x": 31,
+      "z": 14
+    },
+    {
+      "prefab": "drums",
+      "x": 25.4,
+      "z": 18.7
+    },
+    {
+      "prefab": "tailingsPond",
+      "x": 4,
+      "z": 30
+    },
+    {
+      "prefab": "stockpile",
+      "x": -36,
+      "z": 20
+    }
+  ],
+  "chemistry": {
+    "o2Base": 2.2,
+    "o2Gain": 6,
+    "o2Rate": 0.35,
+    "weakStage": 2,
+    "weakPenalty": 2.2,
+    "phTarget": 10.6,
+    "phNoLime": 9.0,
+    "phRecoverRate": 0.25,
+    "cnNormal": 250,
+    "cnLowPh": 200,
+    "cnPhLimit": 9.6,
+    "cnRate": 0.2,
+    "o2Full": 7,
+    "rate": 0.012,
+    "xMax": 0.93,
+    "phSlow": 9.4,
+    "phSlowFactor": 0.55,
+    "phMid": 10.2,
+    "phMidFactor": 0.85,
+    "hcnPh": 9.5,
+    "feedGPerS": 0.65,
+    "cost": {
+      "base": 0.9,
+      "air": 0.35,
+      "lime": 0.15
+    }
+  },
+  "faults": [
+    {
+      "id": "blower",
+      "at": 22,
+      "entity": "AB-201",
+      "breakOutput": 0.25,
+      "alarm": "Tripped",
+      "actionLabel": "Restart blower",
+      "actionRadius": 5,
+      "startLog": "Blower AB-201 tripped: oxygen falling",
+      "fixLog": "Blower restarted",
+      "startCoach": {
+        "text": "Oxygen is dropping in the tanks. The air blower has tripped. Walk over to AB-201 and restart it before the gold stops dissolving.",
+        "voice": "blower"
+      },
+      "fixCoach": {
+        "text": "Good work. Air is back on. Watch the oxygen climb in tank 3.",
+        "voice": "blower-ok"
+      },
+      "score": {
+        "max": 20,
+        "perSecond": 0.5
+      },
+      "reportLabel": "Blower response",
+      "requires": []
+    },
+    {
+      "id": "lime",
+      "at": 78,
+      "entity": "LF-301",
+      "breakOutput": 0,
+      "alarm": "Blocked",
+      "actionLabel": "Clear lime feeder",
+      "actionRadius": 4.5,
+      "startLog": "Lime feeder blocked: pH falling",
+      "fixLog": "Lime feeder cleared",
+      "startCoach": {
+        "text": "pH is falling. The lime feeder is blocked. Go to the lime silo and clear it. Below pH 9.5 cyanide starts turning into poison gas.",
+        "voice": "lime"
+      },
+      "fixCoach": {
+        "text": "Feeder cleared. pH is recovering. Always keep lime ahead of cyanide.",
+        "voice": "lime-ok"
+      },
+      "score": {
+        "max": 15,
+        "perSecond": 0.5
+      },
+      "reportLabel": "Lime response",
+      "requires": [
+        "blower"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "o1",
+      "text": "Keep oxygen up in every tank",
+      "fault": "blower"
+    },
+    {
+      "id": "o2",
+      "text": "Keep pH above 10",
+      "fault": "lime"
+    },
+    {
+      "id": "o3",
+      "text": "Finish with recovery 88%+",
+      "finalRecovery": 0.88
+    }
+  ],
+  "inspect": {
+    "entity": "LT-103",
+    "radius": 7,
+    "label": "Inspect LT-103"
+  },
+  "hud": {
+    "o2Tank": "LT-103",
+    "o2Warn": 6,
+    "phWarn": 10,
+    "recWarn": 0.8,
+    "recWarnAfter": 40
+  },
+  "stars": {
+    "three": 85,
+    "two": 65
+  },
+  "coach": {
+    "intro": {
+      "text": "Night shift. Visibility is low, so trust your gauges and the equipment tags. Keep the gold dissolving until morning.",
+      "voice": "intro"
+    },
+    "endGood": {
+      "text": "Excellent shift. You kept the gold dissolving and everyone safe.",
+      "voice": "end-good"
+    },
+    "endRetry": {
+      "text": "Shift over. Check your report and try to respond faster next time.",
+      "voice": "end-retry"
+    }
+  },
+  "startHour": 18,
+  "requires": [
+    "blower"
+  ]
+}

@@ -6,7 +6,8 @@ export type Result = {
   score: number; stars: number; recovery: number; gold: number; safe: boolean; tutorial: boolean;
   faults: { id: string; started: boolean; fixed: boolean; seconds: number | null }[];
 };
-export type Progress = { shifts: number; safeStreak: number; mastery: Record<string, number>; achievements: Record<string, string>; best: Record<string, number>; results: Result[] };
+export type Profile = { character: 'male' | 'female'; name: string };
+export type Progress = { profile?: Profile; shifts: number; safeStreak: number; mastery: Record<string, number>; achievements: Record<string, string>; best: Record<string, number>; results: Result[] };
 export const emptyProgress = (): Progress => ({ shifts: 0, safeStreak: 0, mastery: {}, achievements: {}, best: {}, results: [] });
 
 export const isMastered = (p: Progress, fault: string, prog: Progression) => (p.mastery[fault] ?? 0) >= prog.masteryPasses;
@@ -39,3 +40,6 @@ export function recordResult(p: Progress, r: Result, sc: Scenario, prog: Progres
   }
   return { earned, newlyMastered, newlyUnlocked };
 }
+
+/** Shifts (scenarios) the player can choose: those whose required challenges are mastered. */
+export function scenarioUnlocked(sc: Scenario, p: Progress, prog: Progression) { return prog.unlockAll || sc.requires.every((r) => isMastered(p, r, prog)); }

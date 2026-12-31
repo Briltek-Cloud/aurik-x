@@ -65,9 +65,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#121211;font-family:In
 .obj{margin-top:44px}
 @media (max-width:760px){#pad{width:150px;height:150px;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}#pad button{width:46px;height:46px;font-size:20px;border-radius:13px}#coach{bottom:190px;max-width:calc(100vw - 28px)}#act{left:auto;right:16px;transform:none;bottom:24px;min-width:130px;height:56px;font-size:15px}.rot{bottom:92px}.snd{top:auto;bottom:auto;top:max(12px,env(safe-area-inset-top))}}
 
-.snd #ver{display:none}
+body:has(.ov.on) .snd{display:none}
 #gate .card{text-align:center}#gate a.go{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .pick{display:flex;gap:8px;margin:10px 0 4px}.pick button{flex:1;height:44px;border-radius:12px;border:1px solid #3A372F;background:#1F1E1A;color:#F5F1E6;font:600 14px Inter,Arial,sans-serif;cursor:pointer}
+#opName{width:100%;height:44px;margin-top:6px;background:#1F1E1A;color:#F5F1E6;border:1px solid #3A372F;border-radius:12px;padding:0 12px;font:15px Inter,Arial,sans-serif;user-select:text}
+.pick button:disabled{opacity:.5;cursor:not-allowed}
 .pick button.sel{background:#E8B23A;color:#121211;border-color:#E8B23A}
 .tog{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #2A2924;font-size:15px}.tog input{width:20px;height:20px;accent-color:#E8B23A}
 #fbStars{display:flex;gap:6px;margin:6px 0 12px}#fbStars button{width:44px;height:44px;border-radius:10px;border:1px solid #3A372F;background:#1F1E1A;color:#5A564B;font-size:22px;cursor:pointer}#fbStars button.sel{color:#E8B23A;border-color:#8A6410}
@@ -108,14 +110,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#121211;font-family:In
 <div id="stick"><div id="knob"></div></div>
 <div id="pad"><button class="u" data-dir="up" aria-label="Walk forward">▲</button><button class="l" data-dir="left" aria-label="Walk left">◀</button><button class="r" data-dir="right" aria-label="Walk right">▶</button><button class="d" data-dir="down" aria-label="Walk back">▼</button></div>
 <div class="rot"><button data-dir="rl" aria-label="Turn camera left">⟲</button><button data-dir="rr" aria-label="Turn camera right">⟳</button></div>
-<div class="snd"><button id="mMusic" aria-label="Music on or off">♪ Music</button><button id="mVoice" aria-label="Voice on or off">Voice</button><button id="mSpeed" aria-label="Fast forward">▶▶</button><button id="mPause" aria-label="Pause">❚❚</button><button id="mFb" aria-label="Send feedback">Feedback</button><button id="mSet" aria-label="Settings">⚙</button><span id="ver"></span></div>
+<div class="snd"><button id="mMusic" aria-label="Music on or off">♪ Music</button><button id="mVoice" aria-label="Voice on or off">Voice</button><button id="mSpeed" aria-label="Fast forward">▶▶</button><button id="mPause" aria-label="Pause">❚❚</button><button id="mFb" aria-label="Send feedback">Feedback</button><button id="mSet" aria-label="Settings">⚙</button></div>
 <div id="panel"><button id="panelX" aria-label="Close">×</button><h3 id="panelT">LT-103</h3>
   <div class="r"><span>Dissolved O₂</span><b id="pO2">–</b></div><div class="r"><span>pH</span><b id="pPH">–</b></div><div class="r"><span>Gold dissolved</span><b id="pX">–</b></div>
   <p class="note" style="margin:8px 0 0">Teaching model, not plant design.</p></div>
 <div class="ov on" id="intro"><div class="card">
-  <h1>AURIK X</h1><h2>Leach plant · Day shift</h2>
-  <p>You are the operator of a small gold leach plant in the Tanzanian bush. Keep the gold dissolving for the whole shift (12 plant hours in about 2½ minutes).</p>
+  <h1>AURIK X</h1><h2 id="introTitle">Leach plant · Day shift</h2>
+  <p><span id="introText"></span> A shift is 12 plant hours in about 2½ minutes, with the real light of the day.</p>
+  <p style="margin:12px 0 0"><b>Shift</b></p><div class="pick" id="scenPick"></div>
   <ul><li><b>Move:</b> the arrow pad (bottom left), or W A S D / arrow keys (Shift to run)</li><li><b>Look around:</b> the turn buttons, or drag the screen</li><li><b>Act:</b> the gold button appears near equipment (or press E)</li></ul>
+  <p style="margin:12px 0 0"><b>Your operator</b></p><div class="pick"><button type="button" data-char="male">Male</button><button type="button" data-char="female">Female</button></div>
+  <input id="opName" maxlength="20" placeholder="Name your operator" aria-label="Operator name">
   <p style="margin:12px 0 0"><b>Difficulty</b></p><div class="pick" id="diffPick"></div>
   <button class="go" id="start">Start shift</button><p id="who"></p>
   <p class="note">Early build: simple models. Sound on for Tekena's voice and calm music. Numbers come from a simplified teaching model.</p>

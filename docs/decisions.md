@@ -57,3 +57,10 @@ Newest at the bottom. Owner: Tekena.
 - **Launch challenges:** the ten leach-plant challenges in docs/challenges.md are approved "for now".
 - **Order of work:** finish the setup first (admin screen, guided first shift, etc.); the eight new challenges come after.
 - **Owner: "implement things to the standard, then ask me what is left" (01:00).** Built v0.3.0: guided first shift (7 steps, faults wait, skip and replay), progression (mastered = 2 passes with 2+ stars; lime feeder unlocks after the blower), 8 achievements, share card, results saved with game and config versions (phone + website, offline queue), admin overrides checked by the same schemas. Scores are out of what was possible in that shift.
+- **Characters:** no character creator. Players choose a male or female operator (based on Tekena and Ester) and name it.
+- **Voice:** Tekena's voice only for now.
+- **Place:** keep the existing savanna leach plant for now; plant stays the same size.
+- **Time of day:** the shift follows the real light of the day: morning, noon, afternoon, sunset, night, dawn (theme.timeOfDay keyframes; the sun rises in the east and sets in the west; floodlights come on when it gets dark).
+- **Night shift is a challenge:** "Leach plant · Night shift" (18:00 to 06:00) unlocks after mastering the blower trip.
+- **No storyline for now:** narrate the processing (guided shift + coach) and the challenges.
+- **Production (01:07):** "push it, review it, make it production-ready, ship the pilot." Test and developer modes (?shot, ?dev, scenario bypass) now work only on a developer's own machine, and test runs never save results. Released as v0.4.0, the first pilot.

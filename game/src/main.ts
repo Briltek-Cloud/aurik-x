@@ -4,13 +4,13 @@ import { theme, flags, difficulties, scenarios, progression, tutorial, applyOver
 import { issues } from './core/config';
 import { world } from './core/world';
 import { bus } from './core/events';
-import { pickQuality, params } from './core/quality';
+import { pickQuality, params, isLocalDev } from './core/quality';
 import type { Game } from './core/game';
 import { createStage } from './render/stage';
 import { makeMaterials } from './render/materials';
 import { buildFromSpec } from './prefabs';
 import { buildScenery } from './entities/scenery';
-import { buildOperator } from './entities/operator';
+import { buildOperator, type Character } from './entities/operator';
 import { createShift, tankSpecs } from './sim/shift';
 import { createInput } from './systems/input';
 import { movementSystem } from './systems/movement';
@@ -24,7 +24,8 @@ import { setupFeedback, flushQueue, setupCrashReports } from './ui/feedback';
 import { waitForSignIn, showGate } from './ui/gate';
 import { startTutorial, tutorialSystem } from './systems/tutorial';
 import { loadProgress, flushResults } from './systems/progress';
-import { unlockedFaults } from './sim/progress';
+import { unlockedFaults, scenarioUnlocked } from './sim/progress';
+import { hourOfDay } from './sim/shift';
 
 declare const __VERSION__: string;
 const VERSION = typeof __VERSION__ !== 'undefined' ? __VERSION__ : 'dev';
@@ -33,7 +34,6 @@ const $ = (id: string) => document.getElementById(id)!;
 async function boot() {
   if (issues.length) console.warn('[aurikx] data problems (safe defaults used):\n' + issues.join('\n'));
   (window as any).__aurikx = { issues, version: VERSION, bus };
-  $('ver').textContent = VERSION;
 
   const session = await waitForSignIn(flags); const member = session.member;
   if (!member) { showGate(flags); (window as any).__ready = 'gated'; return; }
@@ -41,22 +41,32 @@ async function boot() {
   const progress = loadProgress(session.progress);
 
   const settings = loadSettings(flags);
-  const scenario = scenarios[params.get('scenario') || 'leach-day-shift'] ?? Object.values(scenarios)[0];
+  let savedScen: string | null = null; try { savedScen = localStorage.getItem('aurikx.scenario'); } catch { /* */ }
+  const wanted = scenarios[params.get('scenario') || savedScen || 'leach-day-shift'];
+  const testMode = isLocalDev && (params.get('dev') === '1' || params.get('shot') != null);
+  const scenario = wanted && (testMode || scenarioUnlocked(wanted, progress, progression)) ? wanted : scenarios['leach-day-shift'] ?? Object.values(scenarios)[0];
   const difficulty = structuredClone(difficulties[settings.difficulty] ?? difficulties.operator);
-  const quality = pickQuality(); const shotParam = params.get('shot'); const shot = shotParam != null ? +shotParam : null;
+  const quality = pickQuality(); const shotParam = isLocalDev ? params.get('shot') : null; const shot = shotParam != null ? +shotParam : null;
   const stage = createStage($('c') as HTMLCanvasElement, theme, flags, quality, shot != null);
   const mat = makeMaterials(theme);
 
   const warn = (m: string) => { issues.push(`scenario: ${m}`); console.warn('[aurikx]', m); };
   for (const spec of scenario.entities) for (const e of buildFromSpec({ scene: stage.scene, mat, scenario }, spec, warn)) world.add(e);
   const scenery = buildScenery(stage.scene, mat, stage.Q, flags, tankSpecs(scenario).map((t) => t.x));
-  const { op, rig } = buildOperator(stage.scene, theme);
+  // the player's operator: male or female, named by the player (saved with their progress)
+  const profile = { character: (progress.profile?.character ?? 'male') as Character, name: progress.profile?.name || member.name || 'Player' };
+  const { op, rig } = buildOperator(stage.scene, theme, profile.character);
   op.position.set(scenario.playerStart.x, 0, scenario.playerStart.z); op.rotation.y = scenario.playerStart.facing;
   const player = world.add({ id: 'player', object3d: op, player: { speed: difficulty.walkSpeed, run: 1.5, rig } }) as Game['player'];
+  function setCharacter(c: Character) {
+    if (c === profile.character) return; profile.character = c; const old = player.object3d; const next = buildOperator(stage.scene, theme, c);
+    next.op.position.copy(old.position); next.op.rotation.copy(old.rotation); stage.scene.remove(old); player.object3d = next.op; player.player!.rig = next.rig;
+    document.querySelectorAll<HTMLButtonElement>('[data-char]').forEach((b) => b.classList.toggle('sel', b.dataset.char === c));
+  }
   const colliders = [...world.entities.flatMap((e) => e.colliders ?? []), ...scenery.colliders];
 
   const enabled = unlockedFaults(scenario, progress, progression);
-  const g: Game = { stage, scene: stage.scene, camera: stage.camera, scenario, difficulty, flags, theme, settings, quality, shift: createShift(scenario, enabled), player, camYaw: 0, colliders, action: null, shot, paused: false, speed: 1, tutorial: false, hadTutorial: false, progress, nickname: member.name || 'Player', fps: 60, version: VERSION, animateScenery: scenery.animate };
+  const g: Game = { stage, scene: stage.scene, camera: stage.camera, scenario, difficulty, flags, theme, settings, quality, shift: createShift(scenario, enabled), player, camYaw: 0, colliders, action: null, shot, paused: false, speed: 1, darkness: 0, tutorial: false, hadTutorial: false, progress, nickname: profile.name, fps: 60, version: VERSION, animateScenery: scenery.animate };
   (window as any).__aurikx.game = g;
 
   setupHud(g);
@@ -75,9 +85,21 @@ async function boot() {
   $('mSpeed').onclick = () => { if (faultActive() || !g.shift.running) { g.speed = 1; } else g.speed = g.speed === 1 ? 2 : g.speed === 2 ? 4 : 1; showSpeed(); };
   bus.on('fault.started', () => { g.speed = 1; showSpeed(); });
   const input = createInput($('c') as HTMLCanvasElement, () => g.action?.run());
-  if (params.get('dev') === '1') import('./ui/devpanel').then((m) => m.setupDevPanel(g));
+  if (isLocalDev && params.get('dev') === '1') import('./ui/devpanel').then((m) => m.setupDevPanel(g));
 
-  $('who').textContent = member.name ? `Playing as ${member.name}` : '';
+  document.querySelectorAll<HTMLButtonElement>('[data-char]').forEach((b) => { b.classList.toggle('sel', b.dataset.char === profile.character); b.onclick = () => setCharacter(b.dataset.char as Character); });
+  const nameInput = $('opName') as HTMLInputElement; nameInput.value = profile.name;
+  $('who').textContent = '';
+  // shift picker: day and night shifts (night unlocks after mastering the challenges it needs)
+  const pickHost = $('scenPick'); pickHost.innerHTML = '';
+  Object.values(scenarios).sort((a, b) => a.startHour - b.startHour).forEach((sc) => {
+    const b = document.createElement('button'); b.type = 'button'; const open = scenarioUnlocked(sc, progress, progression);
+    b.textContent = (open ? '' : '🔒 ') + sc.title.replace(/^.*· /, ''); b.disabled = !open; b.classList.toggle('sel', sc.id === scenario.id);
+    if (!open) b.title = `Master: ${sc.requires.map((r) => scenario.faults.find((f) => f.id === r)?.reportLabel.replace(/ response$/i, '') ?? r).join(', ')}`;
+    b.onclick = () => { if (sc.id === scenario.id) return; try { localStorage.setItem('aurikx.scenario', sc.id); } catch { /* */ } location.reload(); };
+    pickHost.appendChild(b);
+  });
+  $('introTitle').textContent = scenario.title; $('introText').textContent = scenario.intro;
   flushResults(progress);
   let tutNext = false; try { tutNext = localStorage.getItem('aurikx.tutorialNext') === '1'; } catch { /* */ }
   const wantTutorial = shot == null && (progress.shifts === 0 || tutNext);
@@ -85,6 +107,8 @@ async function boot() {
   $('again').onclick = () => location.reload();
   const voices = [...tutorialVoices(), scenario.coach.intro.voice, scenario.coach.endGood.voice, scenario.coach.endRetry.voice, ...scenario.faults.flatMap((f) => [f.startCoach.voice, f.fixCoach.voice])].filter(Boolean) as string[];
   $('start').onclick = () => {
+    const nm = nameInput.value.trim().replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 20); profile.name = nm.length >= 2 ? nm : profile.name; g.nickname = profile.name;
+    progress.profile = { character: profile.character, name: profile.name };
     initAudio(voices); $('intro').classList.remove('on'); g.shift.running = true; log(g, 'ok', 'Shift started'); bus.emit('shift.started');
     if (wantTutorial && startTutorial(g)) g.hadTutorial = true; else setTimeout(() => bus.emit('coach', scenario.coach.intro), 600);
   };
@@ -99,6 +123,7 @@ async function boot() {
   function frame() {
     const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
     try {
+      g.darkness = stage.setTimeOfDay(hourOfDay(g.shift, scenario, g.difficulty));
       if (!g.paused) { if (!g.tutorial) plantSystem(g, dt * g.speed); movementSystem(g, input, dt); tutorialSystem(g, dt); }
       setPlantLevel(g.paused ? 0 : g.shift.air); cameraSystem(g, dt); interactionSystem(g); visualsSystem(g, dt, t); hudSystem(g);
       stage.render(dt);
