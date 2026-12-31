@@ -111,6 +111,8 @@ async function boot() {
   $('start').onclick = () => {
     const nm = nameInput.value.trim().replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 20); profile.name = nm.length >= 2 ? nm : profile.name; g.nickname = profile.name;
     progress.profile = { character: profile.character, name: profile.name };
+    // inside the website, go fullscreen on this click (the site no longer has its own Start cover); iPhones keep the site's full-window view
+    if (window.parent !== window && document.fullscreenEnabled && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
     initAudio(voices); $('intro').classList.remove('on'); g.shift.running = true; log(g, 'ok', 'Shift started'); bus.emit('shift.started');
     if (wantTutorial && startTutorial(g)) g.hadTutorial = true; else setTimeout(() => bus.emit('coach', scenario.coach.intro), 600);
   };

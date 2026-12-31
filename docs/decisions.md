@@ -70,3 +70,4 @@ Newest at the bottom. Owner: Tekena.
 - **Website header:** signed-in members see their avatar menu; signed-out visitors see only "Join Prime", which is also the way to sign in (no separate Sign in link). The membership page offers "Already a member? Sign in".
 - **App welcome screen (Mavis Beacon style):** simple, little text; welcomes the player by name; one card per simulator for the whole gold value chain (Find, Mine, Process, Recover, Value, Full chain), with only Process playable for now. Built in v0.5.0.
 - **Membership page:** "Already a member? Sign in" for signed-out visitors; signed-in members see their current plan.
+- **Website Start cover removed:** /aurik-x/app opens the game straight away (the game's welcome screen is the only start). The game asks for fullscreen when the player presses Start shift.
