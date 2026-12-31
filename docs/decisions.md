@@ -55,3 +55,4 @@ Newest at the bottom. Owner: Tekena.
 - **Progression:** challenges get harder as players improve; new faults unlock only after the easier ones are mastered (to build, data-driven: each challenge lists what it needs unlocked first).
 - **Game catalog ("database" of how the game works):** docs/game-catalog.md lists the layers (stage → scenario → challenge → equipment), difficulty levels, every challenge, goals, equipment and chemistry. It is generated from the data files, and the tests fail if it is out of date, so it always matches the real game.
 - **Launch challenges:** the ten leach-plant challenges in docs/challenges.md are approved "for now".
+- **Order of work:** finish the setup first (admin screen, guided first shift, etc.); the eight new challenges come after.
