@@ -5,6 +5,8 @@ import { world, byId, type Entity } from '../core/world';
 import { bus } from '../core/events';
 import { plantClock, scoreShift } from '../sim/shift';
 import { currentGoal } from '../systems/plant';
+import { finishShift } from '../systems/progress';
+import { shareCard } from './share';
 
 const $ = (id: string) => document.getElementById(id)!;
 const tagged = world.with('tag');
@@ -79,6 +81,14 @@ function showReport(g: Game) {
     + cell('Safety', r.safe ? 'No incidents' : `pH dropped below ${g.scenario.chemistry.hcnPh}: gas risk`, true)
     + r.responses.map((x) => cell(x.label, x.plantMinutes != null ? `${x.plantMinutes.toFixed(0)} min (plant time)` : x.started ? 'Not fixed' : '—', true)).join('');
   const ul = $('rLog'); ul.innerHTML = ''; g.shift.events.forEach((e) => { const li = document.createElement('li'); li.className = e.kind; const sp = document.createElement('span'); sp.textContent = e.time; li.append(sp, e.text); ul.appendChild(li); });
+  const out = finishShift(g, r);
+  const notes: string[] = [];
+  out.newlyUnlocked.forEach((n) => notes.push(`🔓 New challenge unlocked: ${n}`));
+  out.newlyMastered.forEach((id) => notes.push(`✔ Challenge mastered: ${g.scenario.faults.find((f) => f.id === id)?.reportLabel.replace(/ response$/i, '') ?? id}`));
+  out.earned.forEach((a) => notes.push(`🏅 ${a.title}: ${a.text}`));
+  const best = g.progress.best[`${g.scenario.id}/${g.difficulty.id}`]; if (best === r.score && g.progress.shifts > 1) notes.push('⭐ New personal best');
+  const nl = $('rNotes'); nl.innerHTML = ''; notes.forEach((t) => { const li = document.createElement('li'); li.textContent = t; nl.appendChild(li); }); nl.style.display = notes.length ? 'block' : 'none';
+  $('rShare').onclick = () => shareCard({ nickname: g.nickname, title: g.scenario.title, difficulty: g.difficulty.label, score: r.score, stars: r.stars, recovery: r.recovery, gold: r.gold });
   $('report').classList.add('on');
   bus.emit('coach', r.stars === 3 ? g.scenario.coach.endGood : g.scenario.coach.endRetry);
   bus.emit('shift.report', r);

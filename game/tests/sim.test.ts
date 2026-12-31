@@ -70,3 +70,13 @@ describe('game catalog', () => {
     expect(readFileSync(new URL('../../docs/game-catalog.md', import.meta.url), 'utf8')).toBe(buildCatalog());
   });
 });
+
+import { applyOverrides, theme, flags } from '../src/core/data';
+describe('admin overrides', () => {
+  it('apply on top of the repo values and reject bad values safely', () => {
+    const before = issues.length;
+    applyOverrides({ version: 'test-1', theme: { sky: { top: '#112233' }, fog: { far: 'lots' } }, difficulty: { operator: { walkSpeed: 9 } } });
+    expect(theme.sky.top).toBe('#112233'); expect(theme.fog.far).toBe(380); expect(difficulties.operator.walkSpeed).toBe(9); expect(flags.music).toBe(true);
+    expect(issues.length).toBeGreaterThan(before); issues.length = before;
+  });
+});

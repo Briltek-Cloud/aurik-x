@@ -1,6 +1,6 @@
 // Aurik X boot: load data → check sign-in → build the world from prefabs → run the systems every frame.
 import * as THREE from 'three';
-import { theme, flags, difficulties, scenarios } from './core/data';
+import { theme, flags, difficulties, scenarios, progression, tutorial, applyOverrides, configInfo } from './core/data';
 import { issues } from './core/config';
 import { world } from './core/world';
 import { bus } from './core/events';
@@ -22,6 +22,9 @@ import { setupHud, hudSystem } from './ui/hud';
 import { loadSettings, setupSettingsUI } from './ui/settings';
 import { setupFeedback, flushQueue, setupCrashReports } from './ui/feedback';
 import { waitForSignIn, showGate } from './ui/gate';
+import { startTutorial, tutorialSystem } from './systems/tutorial';
+import { loadProgress, flushResults } from './systems/progress';
+import { unlockedFaults } from './sim/progress';
 
 declare const __VERSION__: string;
 const VERSION = typeof __VERSION__ !== 'undefined' ? __VERSION__ : 'dev';
@@ -32,8 +35,10 @@ async function boot() {
   (window as any).__aurikx = { issues, version: VERSION, bus };
   $('ver').textContent = VERSION;
 
-  const member = await waitForSignIn(flags);
+  const session = await waitForSignIn(flags); const member = session.member;
   if (!member) { showGate(flags); (window as any).__ready = 'gated'; return; }
+  applyOverrides(session.config as any); // admin changes from the website, checked like the data files
+  const progress = loadProgress(session.progress);
 
   const settings = loadSettings(flags);
   const scenario = scenarios[params.get('scenario') || 'leach-day-shift'] ?? Object.values(scenarios)[0];
@@ -50,7 +55,8 @@ async function boot() {
   const player = world.add({ id: 'player', object3d: op, player: { speed: difficulty.walkSpeed, run: 1.5, rig } }) as Game['player'];
   const colliders = [...world.entities.flatMap((e) => e.colliders ?? []), ...scenery.colliders];
 
-  const g: Game = { stage, scene: stage.scene, camera: stage.camera, scenario, difficulty, flags, theme, settings, quality, shift: createShift(scenario), player, camYaw: 0, colliders, action: null, shot, paused: false, speed: 1, fps: 60, version: VERSION, animateScenery: scenery.animate };
+  const enabled = unlockedFaults(scenario, progress, progression);
+  const g: Game = { stage, scene: stage.scene, camera: stage.camera, scenario, difficulty, flags, theme, settings, quality, shift: createShift(scenario, enabled), player, camYaw: 0, colliders, action: null, shot, paused: false, speed: 1, tutorial: false, hadTutorial: false, progress, nickname: member.name || 'Player', fps: 60, version: VERSION, animateScenery: scenery.animate };
   (window as any).__aurikx.game = g;
 
   setupHud(g);
@@ -71,12 +77,16 @@ async function boot() {
   const input = createInput($('c') as HTMLCanvasElement, () => g.action?.run());
   if (params.get('dev') === '1') import('./ui/devpanel').then((m) => m.setupDevPanel(g));
 
-  $('who').textContent = member.name ? `Signed in as ${member.name}` : '';
+  $('who').textContent = member.name ? `Playing as ${member.name}` : '';
+  flushResults(progress);
+  let tutNext = false; try { tutNext = localStorage.getItem('aurikx.tutorialNext') === '1'; } catch { /* */ }
+  const wantTutorial = shot == null && (progress.shifts === 0 || tutNext);
+  $('setTut').onclick = () => { try { localStorage.setItem('aurikx.tutorialNext', '1'); } catch { /* */ } location.reload(); };
   $('again').onclick = () => location.reload();
-  const voices = [scenario.coach.intro.voice, scenario.coach.endGood.voice, scenario.coach.endRetry.voice, ...scenario.faults.flatMap((f) => [f.startCoach.voice, f.fixCoach.voice])].filter(Boolean) as string[];
+  const voices = [...tutorialVoices(), scenario.coach.intro.voice, scenario.coach.endGood.voice, scenario.coach.endRetry.voice, ...scenario.faults.flatMap((f) => [f.startCoach.voice, f.fixCoach.voice])].filter(Boolean) as string[];
   $('start').onclick = () => {
     initAudio(voices); $('intro').classList.remove('on'); g.shift.running = true; log(g, 'ok', 'Shift started'); bus.emit('shift.started');
-    setTimeout(() => bus.emit('coach', scenario.coach.intro), 600);
+    if (wantTutorial && startTutorial(g)) g.hadTutorial = true; else setTimeout(() => bus.emit('coach', scenario.coach.intro), 600);
   };
 
   if (shot != null) { // test/screenshot mode: jump to a moment in the shift
@@ -89,14 +99,15 @@ async function boot() {
   function frame() {
     const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
     try {
-      if (!g.paused) { plantSystem(g, dt * g.speed); movementSystem(g, input, dt); }
+      if (!g.paused) { if (!g.tutorial) plantSystem(g, dt * g.speed); movementSystem(g, input, dt); tutorialSystem(g, dt); }
       setPlantLevel(g.paused ? 0 : g.shift.air); cameraSystem(g, dt); interactionSystem(g); visualsSystem(g, dt, t); hudSystem(g);
       stage.render(dt);
     } catch (e) { console.error('[aurikx] frame error', e); }
     frames++; fpsT += dt;
-    if (fpsT > 2) { g.fps = frames / fpsT; frames = 0; fpsT = 0; if (g.fps < 26 && shot == null && ++lowFps >= 2 && stage.renderer.getPixelRatio() > .75) { stage.renderer.setPixelRatio(Math.max(.75, stage.renderer.getPixelRatio() - .25)); stage.composer?.setSize(innerWidth, innerHeight); lowFps = 0; } $('fps').textContent = `${Math.round(g.fps)} fps · ${quality} · ${VERSION}`; }
+    if (fpsT > 2) { g.fps = frames / fpsT; frames = 0; fpsT = 0; if (g.fps < 26 && shot == null && ++lowFps >= 2 && stage.renderer.getPixelRatio() > .75) { stage.renderer.setPixelRatio(Math.max(.75, stage.renderer.getPixelRatio() - .25)); stage.composer?.setSize(innerWidth, innerHeight); lowFps = 0; } $('fps').textContent = `${Math.round(g.fps)} fps · ${quality} · ${VERSION} · cfg ${configInfo.version}`; }
     requestAnimationFrame(frame);
   }
   frame(); (window as any).__ready = true;
 }
+function tutorialVoices() { return tutorial.steps.map((s) => s.voice).filter(Boolean) as string[]; }
 boot().catch((e) => { console.error(e); (window as any).__ready = 'error'; });

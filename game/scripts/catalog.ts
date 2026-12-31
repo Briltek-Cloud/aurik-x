@@ -20,13 +20,18 @@ export function buildCatalog() {
   for (const f of readdirSync(join(data, 'scenarios'))) {
     const s = read(`scenarios/${f}`);
     L.push(`## Scenario: ${s.title}`, '', `File \`data/scenarios/${f}\` · id \`${s.id}\` · ${s.clockHours} plant hours per shift.`, '', s.intro, '');
-    L.push('### Challenges', '', '| # | Challenge | Machine | Starts at | What breaks | Alarm | Fix | Score |', '|---|---|---|---|---|---|---|---|');
-    s.faults.forEach((x: any, i: number) => L.push(`| ${i + 1} | ${x.id} | ${x.entity} | ${x.at} s | output drops to ${Math.round(x.breakOutput * 100)}% | ${x.alarm} | ${x.actionLabel} | up to ${x.score.max} pts (−${x.score.perSecond}/s) |`));
+    L.push('### Challenges', '', '| # | Challenge | Machine | Starts at | What breaks | Alarm | Fix | Score | Unlocks after mastering |', '|---|---|---|---|---|---|---|---|---|');
+    s.faults.forEach((x: any, i: number) => L.push(`| ${i + 1} | ${x.id} | ${x.entity} | ${x.at} s | output drops to ${Math.round(x.breakOutput * 100)}% | ${x.alarm} | ${x.actionLabel} | up to ${x.score.max} pts (−${x.score.perSecond}/s) | ${(x.requires ?? []).join(', ') || 'open from the start'} |`));
     L.push('', '### Goals', '', ...s.goals.map((g: any) => `- ${g.text}`), '', '### Equipment', '', '| Prefab | Tag | Position (x, z) |', '|---|---|---|');
     s.entities.forEach((e: any) => L.push(`| ${e.prefab} | ${e.label ?? e.id ?? '—'} | ${e.x}, ${e.z} |`));
     L.push('', '### Chemistry (teaching model)', '', '| Setting | Value |', '|---|---|');
     for (const [k, v] of Object.entries(s.chemistry)) L.push(`| ${k} | ${typeof v === 'object' ? JSON.stringify(v) : v} |`);
     L.push('');
   }
+  const pr = read('progression.json'), tu = read('tutorial.json'), ac = read('achievements.json');
+  L.push('## Progression', '', `A challenge is **mastered** after ${pr.masteryPasses} passes with at least ${pr.masteryMinStars} stars. Mastering a challenge unlocks the ones that require it.${pr.unlockAll ? ' (Admin switch: everything unlocked.)' : ''}`, '');
+  L.push('## Guided first shift', '', `${tu.enabled ? 'On' : 'Off'} for a player's first shift (can be replayed from Settings). Faults wait until the steps are done.`, '', '| Step | Guide text | Done when |', '|---|---|---|');
+  tu.steps.forEach((s: any, i: number) => L.push(`| ${i + 1} | ${s.text} | ${s.until === 'read' ? `${s.seconds ?? 6} s to read` : s.until === 'move' ? 'player walks 4 m' : s.until === 'turn' ? 'camera turned' : s.until === 'near' ? `near ${s.target}` : `inspects ${s.target}`} |`));
+  L.push('', '## Achievements', '', '| Badge | How to earn it |', '|---|---|', ...ac.list.map((a: any) => `| ${a.title} | ${a.text} |`), '');
   return L.join('\n');
 }

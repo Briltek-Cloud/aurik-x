@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "steps": [
+    { "id": "welcome", "text": "Welcome to the leach plant. This first shift is guided. Faults will wait until you know your way around.", "voice": "intro", "until": "read", "seconds": 7 },
+    { "id": "walk", "text": "Walk forward with the arrow pad (or W A S D on a keyboard). Head towards the tanks.", "until": "move" },
+    { "id": "look", "text": "Look around with the turn buttons, or drag the screen.", "until": "turn" },
+    { "id": "gauges", "text": "The gauges at the top are your plant: recovery, pH, oxygen in tank LT-103, cyanide, gold and safety. Orange means trouble.", "until": "read", "seconds": 8 },
+    { "id": "tank", "text": "Walk to leach tank LT-103 (the third tank) and press the gold Inspect button.", "until": "inspect", "target": "LT-103", "radius": 7 },
+    { "id": "panel", "text": "This panel shows the tank: oxygen, pH and how much gold has dissolved. Gold needs oxygen and cyanide, and pH above 10 keeps the cyanide safe.", "until": "read", "seconds": 9 },
+    { "id": "blower", "text": "Air comes from blower AB-201, behind you on the left. If it trips, oxygen falls. Walk over to it now.", "until": "near", "target": "AB-201", "radius": 6 }
+  ],
+  "doneText": "You know the plant. From now on, watch the gauges and react when something goes wrong."
+}

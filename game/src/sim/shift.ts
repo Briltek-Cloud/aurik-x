@@ -13,11 +13,11 @@ export function tankSpecs(sc: Scenario) {
   return sc.entities.filter((e) => e.prefab === 'leachTank').map((e: any, i) => ({ id: e.id ?? `LT-${i}`, stage: e.stage ?? i, x0: e.x0 ?? 0.3, x: e.x, z: e.z })).sort((a, b) => a.stage - b.stage);
 }
 
-export function createShift(sc: Scenario): Shift {
+export function createShift(sc: Scenario, enabledFaults?: string[]): Shift {
   return {
     t: 0, running: false, over: false, air: 1, lime: 1,
     tanks: tankSpecs(sc).map((t) => ({ id: t.id, stage: t.stage, o2: 7.6, ph: sc.chemistry.phTarget, cn: sc.chemistry.cnNormal, x: t.x0 })),
-    gold: 0, cost: 0, hcn: 0, faults: sc.faults.map((spec) => ({ spec, startedAt: null, fixedAt: null })), events: [],
+    gold: 0, cost: 0, hcn: 0, faults: sc.faults.filter((f) => !enabledFaults || enabledFaults.includes(f.id)).map((spec) => ({ spec, startedAt: null, fixedAt: null })), events: [],
   };
 }
 
@@ -54,6 +54,8 @@ export function finalRecovery(s: Shift) { return s.tanks[s.tanks.length - 1]?.x 
 
 export function scoreShift(s: Shift, sc: Scenario, d: Difficulty) {
   const rec = finalRecovery(s); let score = rec * d.scoring.recovery;
+  // score is out of what was possible this shift, so shifts with fewer challenges are scored fairly
+  const possible = d.scoring.recovery * sc.chemistry.xMax + s.faults.reduce((a, f) => a + f.spec.score.max * d.scoring.responseScale, 0) + d.scoring.safety;
   const responses = s.faults.map((f) => {
     const resp = f.startedAt != null && f.fixedAt != null ? f.fixedAt - f.startedAt : null;
     const pts = resp != null ? Math.max(0, f.spec.score.max - resp * f.spec.score.perSecond) * d.scoring.responseScale : (f.startedAt == null ? f.spec.score.max * d.scoring.responseScale : 0);
@@ -61,7 +63,7 @@ export function scoreShift(s: Shift, sc: Scenario, d: Difficulty) {
     return { id: f.spec.id, label: f.spec.reportLabel, started: f.startedAt != null, seconds: resp, plantMinutes: resp != null ? (resp / d.shiftSeconds) * sc.clockHours * 60 : null };
   });
   if (s.hcn === 0) score += d.scoring.safety;
-  score = Math.max(0, Math.min(100, Math.round(score)));
+  score = Math.max(0, Math.min(100, Math.round((score / (possible || 1)) * 100)));
   const stars = score >= sc.stars.three ? 3 : score >= sc.stars.two ? 2 : 1;
   return { score, stars, recovery: rec, gold: s.gold, cost: s.cost, safe: s.hcn === 0, responses };
 }

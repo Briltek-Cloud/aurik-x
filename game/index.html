@@ -77,6 +77,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#121211;font-family:In
 .ghost{display:block;width:100%;height:48px;margin-top:10px;border:1px solid #3A372F;border-radius:14px;background:none;color:#F5F1E6;font:600 15px Inter,Arial,sans-serif;cursor:pointer}
 #fbMsg{min-height:20px;color:#C9C3B4;font-size:14px;margin:8px 0 0}
 .tag.still{animation:none}
+#tut{position:fixed;left:50%;top:max(110px,calc(env(safe-area-inset-top) + 110px));transform:translateX(-50%);width:min(560px,calc(100vw - 28px));background:#2A2310f2;border:1px solid #E8B23A;border-radius:16px;padding:12px 16px;display:none;z-index:4}
+#tut.on{display:block}#tut small{color:#E8B23A;font-weight:700;font-size:12px;letter-spacing:.5px}#tut p{margin:4px 0 6px;font-size:15px;line-height:1.45}
+#tutSkip{background:none;border:none;color:#C9C3B4;font:600 13px Inter,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+#rNotes{list-style:none;padding:0;margin:10px 0;display:none}#rNotes li{background:#2A2310;border:1px solid #8A6410;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px}
+@media (max-width:760px){#tut{top:auto;bottom:250px}}
 #who{font-size:12px;color:#8C8676;margin-top:8px}
 @media (max-width:760px){.snd button{padding:0 9px}}
 </style>
@@ -97,6 +102,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#121211;font-family:In
   <div class="obj" id="goals"></div>
 </div>
 <div id="way"></div><div id="wayTxt"></div>
+<div id="tut"><small id="tutN"></small><p id="tutTxt"></p><button id="tutSkip">Skip guide</button></div>
 <div id="coach"><div class="av">T</div><div><small>Tekena · your coach</small><p id="coachTxt"></p></div></div>
 <button id="act"></button>
 <div id="stick"><div id="knob"></div></div>
@@ -116,9 +122,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#121211;font-family:In
 </div></div>
 <div class="ov" id="report"><div class="card">
   <h1 style="font-size:30px">Shift report</h1><h2><span id="rStars" style="color:#E8B23A;font-size:22px"></span> · Score <b id="rScore" style="color:#E8B23A"></b>/100</h2>
-  <p class="note" style="margin:0">Difficulty: <span id="rDiff"></span></p><div class="grid" id="rGrid"></div>
+  <p class="note" style="margin:0">Difficulty: <span id="rDiff"></span></p><ul id="rNotes"></ul><div class="grid" id="rGrid"></div>
   <h4 style="margin:6px 0 0;color:#E8B23A;font-size:12px;letter-spacing:2px">WHAT HAPPENED</h4><ul id="rLog"></ul>
-  <button class="go" id="again">Play again</button><button class="ghost" id="rFb">How was this shift? Send feedback</button>
+  <button class="go" id="again">Play again</button><button class="ghost" id="rShare">Share my score</button><button class="ghost" id="rFb">How was this shift? Send feedback</button>
 </div></div>
 <div class="ov" id="paused"><div class="card" style="text-align:center">
   <h1 style="font-size:30px">Paused</h1><h2>The plant is waiting for you.</h2>
@@ -128,6 +134,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#121211;font-family:In
   <h1 style="font-size:28px">Settings</h1><h2>Saved on this device</h2>
   <div id="setToggles"></div>
   <p style="margin:14px 0 0"><b>Difficulty</b> <span class="note">(changing it during a shift restarts the shift)</span></p><div class="pick" id="setDiff"></div>
+  <button class="ghost" id="setTut">Play the guided shift again</button>
 </div></div>
 <div class="ov" id="feedback"><div class="card"><button class="x" id="fbClose" aria-label="Close">×</button>
   <h1 style="font-size:28px">Feedback</h1><h2>Tell us what to fix or add. Every comment is reviewed.</h2>

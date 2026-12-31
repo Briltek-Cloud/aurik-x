@@ -1,0 +1,12 @@
+{
+  "list": [
+    { "id": "first-shift", "title": "First shift", "text": "Finish your first shift.", "type": "firstShift" },
+    { "id": "three-stars", "title": "Top operator", "text": "Earn three stars on a shift.", "type": "stars", "stars": 3 },
+    { "id": "fast-blower", "title": "Quick hands", "text": "Restart the blower within 20 seconds of the trip.", "type": "fixFast", "fault": "blower", "seconds": 20 },
+    { "id": "fast-lime", "title": "pH guardian", "text": "Clear the lime feeder within 20 seconds.", "type": "fixFast", "fault": "lime", "seconds": 20 },
+    { "id": "safe-5", "title": "Safety first", "text": "Five shifts in a row with no gas risk.", "type": "safeStreak", "count": 5 },
+    { "id": "shifts-10", "title": "Regular", "text": "Finish ten shifts.", "type": "shifts", "count": 10 },
+    { "id": "recovery-90", "title": "Gold digger", "text": "Finish a shift with recovery of 90% or more.", "type": "recovery", "min": 0.9 },
+    { "id": "master-blower", "title": "Air master", "text": "Master the blower trip challenge.", "type": "mastered", "fault": "blower" }
+  ]
+}

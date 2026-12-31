@@ -29,10 +29,10 @@ You are the operator of a small gold leach plant in the Tanzanian bush. Keep the
 
 ### Challenges
 
-| # | Challenge | Machine | Starts at | What breaks | Alarm | Fix | Score |
-|---|---|---|---|---|---|---|---|
-| 1 | blower | AB-201 | 22 s | output drops to 25% | Tripped | Restart blower | up to 20 pts (−0.5/s) |
-| 2 | lime | LF-301 | 78 s | output drops to 0% | Blocked | Clear lime feeder | up to 15 pts (−0.5/s) |
+| # | Challenge | Machine | Starts at | What breaks | Alarm | Fix | Score | Unlocks after mastering |
+|---|---|---|---|---|---|---|---|---|
+| 1 | blower | AB-201 | 22 s | output drops to 25% | Tripped | Restart blower | up to 20 pts (−0.5/s) | open from the start |
+| 2 | lime | LF-301 | 78 s | output drops to 0% | Blocked | Clear lime feeder | up to 15 pts (−0.5/s) | blower |
 
 ### Goals
 
@@ -84,3 +84,34 @@ You are the operator of a small gold leach plant in the Tanzanian bush. Keep the
 | hcnPh | 9.5 |
 | feedGPerS | 0.65 |
 | cost | {"base":0.9,"air":0.35,"lime":0.15} |
+
+## Progression
+
+A challenge is **mastered** after 2 passes with at least 2 stars. Mastering a challenge unlocks the ones that require it.
+
+## Guided first shift
+
+On for a player's first shift (can be replayed from Settings). Faults wait until the steps are done.
+
+| Step | Guide text | Done when |
+|---|---|---|
+| 1 | Welcome to the leach plant. This first shift is guided. Faults will wait until you know your way around. | 7 s to read |
+| 2 | Walk forward with the arrow pad (or W A S D on a keyboard). Head towards the tanks. | player walks 4 m |
+| 3 | Look around with the turn buttons, or drag the screen. | camera turned |
+| 4 | The gauges at the top are your plant: recovery, pH, oxygen in tank LT-103, cyanide, gold and safety. Orange means trouble. | 8 s to read |
+| 5 | Walk to leach tank LT-103 (the third tank) and press the gold Inspect button. | inspects LT-103 |
+| 6 | This panel shows the tank: oxygen, pH and how much gold has dissolved. Gold needs oxygen and cyanide, and pH above 10 keeps the cyanide safe. | 9 s to read |
+| 7 | Air comes from blower AB-201, behind you on the left. If it trips, oxygen falls. Walk over to it now. | near AB-201 |
+
+## Achievements
+
+| Badge | How to earn it |
+|---|---|
+| First shift | Finish your first shift. |
+| Top operator | Earn three stars on a shift. |
+| Quick hands | Restart the blower within 20 seconds of the trip. |
+| pH guardian | Clear the lime feeder within 20 seconds. |
+| Safety first | Five shifts in a row with no gas risk. |
+| Regular | Finish ten shifts. |
+| Gold digger | Finish a shift with recovery of 90% or more. |
+| Air master | Master the blower trip challenge. |

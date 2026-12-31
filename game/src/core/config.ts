@@ -62,9 +62,11 @@ const Fault = z.object({
   breakOutput: z.number().min(0).max(1), alarm: z.string(), actionLabel: z.string(), actionRadius: z.number().min(0.5).default(5),
   startLog: z.string(), fixLog: z.string(), startCoach: Coach, fixCoach: Coach,
   score: z.object({ max: z.number().min(0), perSecond: z.number().min(0) }), reportLabel: z.string(),
+  requires: z.array(z.string()).default([]), // challenges that must be mastered first
 });
 export type FaultSpec = z.infer<typeof Fault>;
-const Goal = z.object({ id: z.string(), text: z.string(), fault: z.string().optional(), finalRecovery: z.number().optional() });
+const Goal = z.object(
+{ id: z.string(), text: z.string(), fault: z.string().optional(), finalRecovery: z.number().optional() });
 export const ScenarioSchema = obj({
   id: str('leach-day-shift', 'scenario.id'), title: str('Leach plant · Day shift', 'scenario.title'), area: str('Process · Day shift', 'scenario.area'),
   intro: str('', 'scenario.intro'), clockHours: num(12, 'scenario.clockHours', 1, 24),
@@ -97,3 +99,24 @@ export function parse<T extends z.ZodTypeAny>(schema: T, data: unknown, name: st
   issues.push(`${name}: ${r.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
   return schema.parse(undefined); // every field has a safe default
 }
+
+// ---------- progression (mastery + unlocks) ----------
+export const ProgressionSchema = obj({
+  masteryPasses: num(2, 'progression.masteryPasses', 1, 20),
+  masteryMinStars: num(2, 'progression.masteryMinStars', 1, 3),
+  unlockAll: bool(false, 'progression.unlockAll'),
+});
+export type Progression = z.infer<typeof ProgressionSchema>;
+
+// ---------- guided first shift ----------
+const Step = z.object({ id: z.string(), text: z.string(), voice: z.string().optional(), until: z.enum(['read', 'move', 'turn', 'near', 'inspect']), target: z.string().optional(), radius: z.number().default(7), seconds: z.number().default(6) });
+export const TutorialSchema = obj({ enabled: bool(true, 'tutorial.enabled'), steps: list(Step, 'tutorial.steps'), doneText: str('You are ready. Watch the gauges.', 'tutorial.doneText') });
+export type Tutorial = z.infer<typeof TutorialSchema>;
+export type TutorialStep = z.infer<typeof Step>;
+
+// ---------- achievements ----------
+const Ach = z.object({ id: z.string(), title: z.string(), text: z.string(),
+  type: z.enum(['firstShift', 'stars', 'fixFast', 'safeStreak', 'shifts', 'recovery', 'mastered']),
+  fault: z.string().optional(), seconds: z.number().optional(), count: z.number().optional(), stars: z.number().optional(), min: z.number().optional() });
+export const AchievementsSchema = obj({ list: list(Ach, 'achievements.list') });
+export type Achievement = z.infer<typeof Ach>;

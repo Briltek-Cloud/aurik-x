@@ -3,6 +3,7 @@
 import type { Game } from '../core/game';
 import { bus } from '../core/events';
 import { getParentOrigin } from './gate';
+import { sendToParent, makeQueue } from './bridge';
 const QKEY = 'aurikx.feedbackQueue';
 const $ = (id: string) => document.getElementById(id)!;
 let rating = 0;
@@ -12,16 +13,8 @@ function context(g: Game) {
     device: matchMedia('(pointer: coarse)').matches ? 'touch' : 'desktop', screen: `${innerWidth}x${innerHeight}`, quality: g.quality, fps: Math.round(g.fps), version: g.version,
     settings: { ...g.settings } };
 }
-function send(item: any): Promise<boolean> {
-  const origin = getParentOrigin(); if (!origin) return Promise.resolve(false);
-  return new Promise((res) => {
-    const id = Math.random().toString(36).slice(2); const t = setTimeout(() => { removeEventListener('message', on); res(false); }, 8000);
-    function on(e: MessageEvent) { if (e.origin === origin && e.data?.type === 'aurikx-feedback-saved' && e.data.id === id) { clearTimeout(t); removeEventListener('message', on); res(!!e.data.ok); } }
-    addEventListener('message', on); window.parent.postMessage({ type: 'aurikx-feedback', id, feedback: item }, origin);
-  });
-}
-const queue = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch { return []; } };
-const setQueue = (q: any[]) => { try { localStorage.setItem(QKEY, JSON.stringify(q.slice(-20))); } catch { /* */ } };
+const send = (item: any) => sendToParent('aurikx-feedback', { feedback: item }, 'aurikx-feedback-saved');
+const Q = makeQueue(QKEY); const queue = Q.get, setQueue = Q.set;
 export async function flushQueue() { const q = queue(); if (!q.length) return; const left = []; for (const it of q) if (!(await send(it))) left.push(it); setQueue(left); }
 
 export function setupFeedback(g: Game) {
