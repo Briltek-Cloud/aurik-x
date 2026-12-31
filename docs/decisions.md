@@ -11,4 +11,5 @@ Newest at the bottom. Owner: Tekena.
 - **World:** Savanna Day (red Tanzanian earth, acacias, blue sky).
 - **Slice approved ("perfect")**, then added: calm background music, voice-overs, arrow controls.
 - **Repository:** Briltek-Cloud/aurik-x (private) holds everything; all Aurik X work goes through it.
-- **Hosting:** GitHub Pages from this private repo (Briltek-Cloud upgraded to GitHub Team). Auto-deploy on every push via GitHub Actions.
+- **Hosting:** GitHub Pages, auto-deploy on every push via GitHub Actions. Repo made PUBLIC for now (owner choice, card unavailable); make private again after upgrading to GitHub Team. Live: https://briltek-cloud.github.io/aurik-x/
+- **Website:** game embedded full screen at aurikprime.com/simulator/app (Start button, Exit button).

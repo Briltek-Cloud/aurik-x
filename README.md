@@ -6,7 +6,8 @@ This repository is the **single source of truth for Aurik X**: the plan, decisio
 
 ## Play the current build
 - Latest test build (vertical slice): https://claude.ai/artifact/9jzDmjv7hfJVhadS6m96NW
-- Planned home: aurikprime.com/simulator/app (embedded from Cloudflare Pages, e.g. x.aurikprime.com)
+- Live game: https://briltek-cloud.github.io/aurik-x/ (GitHub Pages)
+- On the website: aurikprime.com/simulator/app (full screen)
 
 ## What's in here
 | Folder | Contents |
