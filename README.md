@@ -5,16 +5,16 @@
 This repository is the **single source of truth for Aurik X**: the plan, decisions, research, media, prototypes and the game itself. Every Aurik X request or update goes to and through this repo.
 
 ## Play the current build
-- Latest test build (vertical slice): https://claude.ai/artifact/9jzDmjv7hfJVhadS6m96NW
-- Live game: https://briltek-cloud.github.io/aurik-x/ (GitHub Pages)
-- On the website: aurikprime.com/simulator/app (full screen)
+- Members: aurikprime.com/aurik-x/app (sign-in required; full screen)
+- Game files are hosted at https://briltek-cloud.github.io/aurik-x/ (shows "Sign in to play" when opened directly)
+- Old test copy (v0.1 slice, before the rebuild): https://claude.ai/artifact/9jzDmjv7hfJVhadS6m96NW
 
 ## What's in here
 | Folder | Contents |
 |---|---|
 | `PLAN.md` | The full product plan: product, offer, voice guide, credits, model, roadmap |
 | `docs/` | Decisions log, features, tech stack and performance budgets, competitors, research, voice script, deployment |
-| `game/` | The 3D game (three.js). Source in `game/src`, static files in `game/public` |
+| `game/` | The 3D game (three.js, TypeScript, entity-component-system). Source in `game/src`, tunable data in `game/data`, tests in `game/tests` |
 | `prototypes/` | Earlier prototypes: 2D control-room layout, 10 world styles, UI concepts |
 | `media/` | Brand (Aurik X logo), concept art, renders and screenshots |
 
