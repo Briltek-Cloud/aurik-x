@@ -71,7 +71,7 @@ describe('game catalog', () => {
   });
 });
 
-import { applyOverrides, theme, flags } from '../src/core/data';
+import { applyOverrides } from '../src/core/data';
 describe('admin overrides', () => {
   it('apply on top of the repo values and reject bad values safely', () => {
     const before = issues.length;

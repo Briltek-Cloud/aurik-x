@@ -61,5 +61,12 @@ game/tests/            sim.test.ts (Vitest), smoke.mjs (Playwright, desktop + ph
 - New shift → copy the scenario file; open it with `?scenario=<file name>`.
 - New kind of equipment → a builder in `prefabs/index.ts`. New behaviour → a component in `core/world.ts` + a system.
 
+## Progress, challenges and admin changes
+- `sim/progress.ts`: every shift result is kept with the game version and config version. A challenge is mastered after N passes with M stars (`data/progression.json`); faults list `requires` to unlock in order. Achievements come from `data/achievements.json`.
+- `systems/tutorial.ts`: the guided first shift from `data/tutorial.json` (faults wait until it is done; replay from Settings).
+- `ui/share.ts`: share card image (Web Share on phones, download elsewhere).
+- Results and progress are saved on the phone and sent to the website (`aurikx-result`), queued if offline.
+- Admin overrides: the website sends `config` in the session message. `applyOverrides` merges it on top of the repo data and checks it with the same schemas, so a bad admin value falls back to the repo value.
+
 ## Sign-in
 The game runs only inside the signed-in page on aurikprime.com: the page sends `{type:'aurikx-session', member}` by postMessage after the game sends `aurikx-ready`. Feedback goes back to the page (`aurikx-feedback`), which saves it for the member. Crashes send one automatic report per session the same way (category bug, comment starts "[auto crash report]"). Localhost runs without sign-in for development and tests. Note: while the repo and GitHub Pages are public this is a front-door check; full protection comes with private hosting.
