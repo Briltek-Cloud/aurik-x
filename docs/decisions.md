@@ -43,3 +43,4 @@ Newest at the bottom. Owner: Tekena.
 - **Membership ends:** progress and badges are kept for when they return.
 - **Orientation:** made for landscape on phones; no "turn your phone sideways" message.
 - **Crash reports:** yes, because they cost nothing. The game sends one automatic report per session (error, device type, game version; no personal data) through the same feedback path, and it shows up in the daily review.
+- **Pause:** players can pause mid-shift (pause button, P or Esc). The shift also pauses by itself when the player switches app or tab, or opens Feedback or Settings.

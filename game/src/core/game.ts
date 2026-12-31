@@ -11,6 +11,6 @@ export type Game = {
   stage: Stage; scene: THREE.Scene; camera: THREE.PerspectiveCamera;
   scenario: Scenario; difficulty: Difficulty; flags: Flags; theme: Theme; settings: Settings; quality: QualityName;
   shift: Shift; player: Entity & { object3d: THREE.Object3D }; camYaw: number; colliders: Collider[];
-  action: { label: string; run: () => void } | null; shot: number | null; fps: number; version: string;
+  action: { label: string; run: () => void } | null; shot: number | null; paused: boolean; fps: number; version: string;
   animateScenery: (t: number, air: number) => void;
 };

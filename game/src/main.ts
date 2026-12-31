@@ -50,13 +50,19 @@ async function boot() {
   const player = world.add({ id: 'player', object3d: op, player: { speed: difficulty.walkSpeed, run: 1.5, rig } }) as Game['player'];
   const colliders = [...world.entities.flatMap((e) => e.colliders ?? []), ...scenery.colliders];
 
-  const g: Game = { stage, scene: stage.scene, camera: stage.camera, scenario, difficulty, flags, theme, settings, quality, shift: createShift(scenario), player, camYaw: 0, colliders, action: null, shot, fps: 60, version: VERSION, animateScenery: scenery.animate };
+  const g: Game = { stage, scene: stage.scene, camera: stage.camera, scenario, difficulty, flags, theme, settings, quality, shift: createShift(scenario), player, camYaw: 0, colliders, action: null, shot, paused: false, fps: 60, version: VERSION, animateScenery: scenery.animate };
   (window as any).__aurikx.game = g;
 
   setupHud(g);
   setupSettingsUI(settings, flags, (k) => { if (k === 'music') setMusic(settings.music); if (k === 'voice') setVoice(settings.voice); if (k === 'difficulty') Object.assign(g.difficulty, structuredClone(difficulties[settings.difficulty])); }, () => g.shift.running || g.shift.over);
   setMusic(settings.music); setVoice(settings.voice);
   setupFeedback(g); setupCrashReports(g); flushQueue();
+  // pause: button, P / Esc, and automatically when the player switches app or tab
+  const setPaused = (on: boolean) => { if (!g.shift.running || g.shift.over) on = false; g.paused = on; $('paused').classList.toggle('on', on); bus.emit(on ? 'shift.paused' : 'shift.resumed'); };
+  $('mPause').onclick = () => setPaused(!g.paused); $('resume').onclick = () => setPaused(false);
+  addEventListener('keydown', (e) => { const a = document.activeElement; if (a && /TEXTAREA|INPUT|SELECT/.test(a.tagName)) return; if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') setPaused(!g.paused); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) setPaused(true); });
+  for (const id of ['feedback', 'settings']) new MutationObserver(() => { if ($(id).classList.contains('on')) setPaused(true); }).observe($(id), { attributes: true, attributeFilter: ['class'] });
   const input = createInput($('c') as HTMLCanvasElement, () => g.action?.run());
   if (params.get('dev') === '1') import('./ui/devpanel').then((m) => m.setupDevPanel(g));
 
@@ -78,7 +84,7 @@ async function boot() {
   function frame() {
     const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
     try {
-      plantSystem(g, dt); movementSystem(g, input, dt); cameraSystem(g, dt); interactionSystem(g); visualsSystem(g, dt, t); hudSystem(g);
+      if (!g.paused) { plantSystem(g, dt); movementSystem(g, input, dt); } cameraSystem(g, dt); interactionSystem(g); visualsSystem(g, dt, t); hudSystem(g);
       stage.render(dt);
     } catch (e) { console.error('[aurikx] frame error', e); }
     frames++; fpsT += dt;
