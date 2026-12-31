@@ -122,3 +122,7 @@ const Ach = z.object({ id: z.string(), title: z.string(), text: z.string(),
   fault: z.string().optional(), seconds: z.number().optional(), count: z.number().optional(), stars: z.number().optional(), min: z.number().optional() });
 export const AchievementsSchema = obj({ list: list(Ach, 'achievements.list') });
 export type Achievement = z.infer<typeof Ach>;
+
+// ---------- home screen: one card per simulator in the gold value chain ----------
+const StageCard = z.object({ id: z.string(), title: z.string(), line: z.string(), icon: z.string(), status: z.enum(['play', 'soon']) });
+export const StagesSchema = obj({ tagline: str('', 'stages.tagline'), list: list(StageCard, 'stages.list') });

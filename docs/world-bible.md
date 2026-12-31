@@ -52,5 +52,8 @@ The ten leach-plant launch challenges and their unlock order are in docs/challen
 ## 9. The five stages over time
 Find → Mine → **Process (playable now)** → Recover → Value. They will share one world and one operator; each new stage gets its own section here before it is built.
 
-## 10. Ground rules
+## 10. The app's welcome screen
+**Live.** After signing in, players land on a welcome screen: "Welcome, <name>" ("Welcome back" after their first shift) and one card per simulator in the gold value chain: Find, Mine, Process, Recover, Value and Full chain. Each card has an icon, a one-line description and Play or Coming soon. Process (the leach plant) is playable; the others are placeholders for the simulators that will complete the chain. Cards come from `game/data/stages.json`. Choosing Process opens a short setup (shift, operator, difficulty) with "How to play" folded away to keep text minimal.
+
+## 11. Ground rules
 Web-first and light (mid-range phones from the last ~4 years); always signed in; landscape on phones; English only for now; offline play once a shift starts; nothing about real plant security or gold handling procedures is shown.

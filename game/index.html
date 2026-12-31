@@ -82,6 +82,19 @@ body:has(.ov.on) .snd{display:none}
 #tut{position:fixed;left:50%;top:max(110px,calc(env(safe-area-inset-top) + 110px));transform:translateX(-50%);width:min(560px,calc(100vw - 28px));background:#2A2310f2;border:1px solid #E8B23A;border-radius:16px;padding:12px 16px;display:none;z-index:4}
 #tut.on{display:block}#tut small{color:#E8B23A;font-weight:700;font-size:12px;letter-spacing:.5px}#tut p{margin:4px 0 6px;font-size:15px;line-height:1.45}
 #tutSkip{background:none;border:none;color:#C9C3B4;font:600 13px Inter,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+#home .home{width:min(980px,100%);max-height:94vh;overflow:auto;text-align:center;padding:8px}
+#home .brandmark{margin:0;font:800 22px Georgia,serif;color:#E8B23A;letter-spacing:3px}#home h1{margin:6px 0 0;font:700 40px Inter,Arial,sans-serif;color:#F5F1E6}#homeTag{margin:6px 0 22px;color:#C9C3B4;font-size:16px}
+#homeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scard{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 16px 18px;border-radius:18px;border:1px solid #3A372F;background:#121211e6;color:#F5F1E6;cursor:pointer;font-family:Inter,Arial,sans-serif;transition:transform .15s,border-color .15s}
+.scard svg{width:52px;height:52px;fill:none;stroke:#E8B23A;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.scard b{font-size:20px}.scard span{font-size:13px;color:#C9C3B4;line-height:1.35;min-height:35px}
+.scard em{font-style:normal;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:#2A2924;color:#8C8676}
+.scard.play{border-color:#8A6410}.scard.play em{background:#E8B23A;color:#121211}
+.scard.play:hover{transform:translateY(-3px);border-color:#E8B23A}.scard:disabled{cursor:default;opacity:.62}
+.back{background:none;border:none;color:#C9C3B4;font:600 13px Inter,Arial,sans-serif;cursor:pointer;padding:0;margin-bottom:8px}
+.lead{margin:0 0 6px}.lbl{margin:12px 0 0;font-weight:700;font-size:14px}
+.how{margin-top:12px;color:#8C8676;font-size:13px}.how summary{cursor:pointer}.how p{font-size:13px!important;color:#8C8676!important}
+@media (max-width:760px){#homeGrid{grid-template-columns:repeat(3,1fr);gap:8px}.scard{padding:12px 8px}.scard svg{width:34px;height:34px}.scard span{display:none}.scard b{font-size:15px}#home h1{font-size:26px}#home .brandmark{font-size:16px}#homeTag{margin:2px 0 10px;font-size:13px}}
 #rNotes{list-style:none;padding:0;margin:10px 0;display:none}#rNotes li{background:#2A2310;border:1px solid #8A6410;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px}
 @media (max-width:760px){#tut{top:auto;bottom:250px}}
 #who{font-size:12px;color:#8C8676;margin-top:8px}
@@ -114,16 +127,20 @@ body:has(.ov.on) .snd{display:none}
 <div id="panel"><button id="panelX" aria-label="Close">×</button><h3 id="panelT">LT-103</h3>
   <div class="r"><span>Dissolved O₂</span><b id="pO2">–</b></div><div class="r"><span>pH</span><b id="pPH">–</b></div><div class="r"><span>Gold dissolved</span><b id="pX">–</b></div>
   <p class="note" style="margin:8px 0 0">Teaching model, not plant design.</p></div>
-<div class="ov on" id="intro"><div class="card">
-  <h1>AURIK X</h1><h2 id="introTitle">Leach plant · Day shift</h2>
-  <p><span id="introText"></span> A shift is 12 plant hours in about 2½ minutes, with the real light of the day.</p>
-  <p style="margin:12px 0 0"><b>Shift</b></p><div class="pick" id="scenPick"></div>
-  <ul><li><b>Move:</b> the arrow pad (bottom left), or W A S D / arrow keys (Shift to run)</li><li><b>Look around:</b> the turn buttons, or drag the screen</li><li><b>Act:</b> the gold button appears near equipment (or press E)</li></ul>
-  <p style="margin:12px 0 0"><b>Your operator</b></p><div class="pick"><button type="button" data-char="male">Male</button><button type="button" data-char="female">Female</button></div>
+<div class="ov on" id="home"><div class="home">
+  <p class="brandmark">AURIK X</p><h1 id="homeHi">Welcome</h1><p id="homeTag"></p>
+  <div id="homeGrid"></div>
+</div></div>
+<div class="ov" id="intro"><div class="card">
+  <button class="back" id="setupBack" aria-label="Back to all simulators">← All simulators</button>
+  <h1 style="font-size:32px">Process</h1><h2 id="introTitle">Leach plant</h2>
+  <p class="lead" id="introText"></p>
+  <p class="lbl">Shift</p><div class="pick" id="scenPick"></div>
+  <p class="lbl">Operator</p><div class="pick"><button type="button" data-char="male">Male</button><button type="button" data-char="female">Female</button></div>
   <input id="opName" maxlength="20" placeholder="Name your operator" aria-label="Operator name">
-  <p style="margin:12px 0 0"><b>Difficulty</b></p><div class="pick" id="diffPick"></div>
-  <button class="go" id="start">Start shift</button><p id="who"></p>
-  <p class="note">Early build: simple models. Sound on for Tekena's voice and calm music. Numbers come from a simplified teaching model.</p>
+  <p class="lbl">Difficulty</p><div class="pick" id="diffPick"></div>
+  <button class="go" id="start">Start shift</button>
+  <details class="how"><summary>How to play</summary><p>Move with the arrow pad or W A S D. Turn with the turn buttons or drag. Press the gold button (or E) near equipment. Teaching model only.</p></details>
 </div></div>
 <div class="ov" id="report"><div class="card">
   <h1 style="font-size:30px">Shift report</h1><h2><span id="rStars" style="color:#E8B23A;font-size:22px"></span> · Score <b id="rScore" style="color:#E8B23A"></b>/100</h2>

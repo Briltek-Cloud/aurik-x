@@ -22,6 +22,7 @@ import { setupHud, hudSystem } from './ui/hud';
 import { loadSettings, setupSettingsUI } from './ui/settings';
 import { setupFeedback, flushQueue, setupCrashReports } from './ui/feedback';
 import { waitForSignIn, showGate } from './ui/gate';
+import { setupHome } from './ui/home';
 import { startTutorial, tutorialSystem } from './systems/tutorial';
 import { loadProgress, flushResults } from './systems/progress';
 import { unlockedFaults, scenarioUnlocked } from './sim/progress';
@@ -89,7 +90,6 @@ async function boot() {
 
   document.querySelectorAll<HTMLButtonElement>('[data-char]').forEach((b) => { b.classList.toggle('sel', b.dataset.char === profile.character); b.onclick = () => setCharacter(b.dataset.char as Character); });
   const nameInput = $('opName') as HTMLInputElement; nameInput.value = profile.name;
-  $('who').textContent = '';
   // shift picker: day and night shifts (night unlocks after mastering the challenges it needs)
   const pickHost = $('scenPick'); pickHost.innerHTML = '';
   Object.values(scenarios).sort((a, b) => a.startHour - b.startHour).forEach((sc) => {
@@ -99,7 +99,9 @@ async function boot() {
     b.onclick = () => { if (sc.id === scenario.id) return; try { localStorage.setItem('aurikx.scenario', sc.id); } catch { /* */ } location.reload(); };
     pickHost.appendChild(b);
   });
-  $('introTitle').textContent = scenario.title; $('introText').textContent = scenario.intro;
+  $('introTitle').textContent = scenario.title.replace(/ · .*$/, ''); $('introText').textContent = scenario.intro;
+  setupHome(() => { $('home').classList.remove('on'); $('intro').classList.add('on'); });
+  $('homeHi').textContent = `${progress.shifts > 0 ? 'Welcome back' : 'Welcome'}, ${profile.name}`;
   flushResults(progress);
   let tutNext = false; try { tutNext = localStorage.getItem('aurikx.tutorialNext') === '1'; } catch { /* */ }
   const wantTutorial = shot == null && (progress.shifts === 0 || tutNext);
@@ -114,7 +116,7 @@ async function boot() {
   };
 
   if (shot != null) { // test/screenshot mode: jump to a moment in the shift
-    $('intro').classList.remove('on'); g.shift.running = true; g.shift.t = shot;
+    $('intro').classList.remove('on'); $('home').classList.remove('on'); g.shift.running = true; g.shift.t = shot;
     for (const f of g.shift.faults) if (f.startedAt == null && f.spec.at * difficulty.faultTimeScale <= shot) startFault(g, f);
     g.shift.tanks.forEach((k) => (k.o2 = 4.6)); if (g.shift.tanks[2]) g.shift.tanks[2].o2 = 3.9; op.position.set(-6, 0, 17); g.camYaw = 0.5;
   }

@@ -1,0 +1,11 @@
+{
+  "tagline": "Run a gold operation, one simulator at a time.",
+  "list": [
+    { "id": "find", "title": "Find", "line": "Sample the ground. Decide if it pays.", "icon": "find", "status": "soon" },
+    { "id": "mine", "title": "Mine", "line": "Plan the pit. Keep ore and waste apart.", "icon": "mine", "status": "soon" },
+    { "id": "process", "title": "Process", "line": "Run the leach plant. Fix faults fast.", "icon": "process", "status": "play" },
+    { "id": "recover", "title": "Recover", "line": "Carbon, elution and smelting.", "icon": "recover", "status": "soon" },
+    { "id": "value", "title": "Value", "line": "Weigh, assay and sell at the right price.", "icon": "value", "status": "soon" },
+    { "id": "chain", "title": "Full chain", "line": "From the ground to the sale.", "icon": "chain", "status": "soon" }
+  ]
+}
