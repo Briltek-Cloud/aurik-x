@@ -41,3 +41,16 @@ export function setupFeedback(g: Game) {
     if (ok || !getParentOrigin()) { ($('fbText') as HTMLTextAreaElement).value = ''; rating = 0; [...stars.children].forEach((c) => c.classList.remove('sel')); setTimeout(() => $('feedback').classList.remove('on'), 1600); }
   };
 }
+
+/** Automatic crash report: free, uses the same feedback path. At most one per session, no personal data. */
+let crashSent = false;
+export function setupCrashReports(g: Game) {
+  const report = (what: string) => {
+    if (crashSent) return; crashSent = true;
+    const item = { rating: null, category: 'bug', comment: `[auto crash report] ${what}`.slice(0, 1000), context: { ...context(g), auto: true }, createdAt: new Date().toISOString() };
+    send(item).then((ok) => { if (!ok) setQueue([...queue(), item]); });
+  };
+  addEventListener('error', (e) => report(`${e.message} @ ${(e.filename || '').split('/').pop()}:${e.lineno}`));
+  addEventListener('unhandledrejection', (e) => report(`unhandled: ${String((e as PromiseRejectionEvent).reason).slice(0, 300)}`));
+  g.stage.renderer.domElement.addEventListener('webglcontextlost', () => report('graphics memory lost (WebGL context lost)'));
+}

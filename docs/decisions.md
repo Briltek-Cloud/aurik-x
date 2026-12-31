@@ -41,5 +41,5 @@ Newest at the bottom. Owner: Tekena.
 - **Access:** no free preview. Prime required, except students, who keep free access.
 - **Leaderboard and in-game name:** a nickname the player chooses.
 - **Membership ends:** progress and badges are kept for when they return.
-- **Orientation:** phones play in landscape only; upright shows "turn your phone sideways" (to build).
-- **Crash reports:** not wanted for now (web version). Claude noted that web games can still freeze on some phones (e.g. graphics memory loss) and that players can use the Feedback button; revisit if testers report problems.
+- **Orientation:** made for landscape on phones; no "turn your phone sideways" message.
+- **Crash reports:** yes, because they cost nothing. The game sends one automatic report per session (error, device type, game version; no personal data) through the same feedback path, and it shows up in the daily review.

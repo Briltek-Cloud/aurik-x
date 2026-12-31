@@ -20,7 +20,7 @@ import { visualsSystem } from './systems/visuals';
 import { initAudio, setMusic, setVoice } from './systems/audio';
 import { setupHud, hudSystem } from './ui/hud';
 import { loadSettings, setupSettingsUI } from './ui/settings';
-import { setupFeedback, flushQueue } from './ui/feedback';
+import { setupFeedback, flushQueue, setupCrashReports } from './ui/feedback';
 import { waitForSignIn, showGate } from './ui/gate';
 
 declare const __VERSION__: string;
@@ -56,7 +56,7 @@ async function boot() {
   setupHud(g);
   setupSettingsUI(settings, flags, (k) => { if (k === 'music') setMusic(settings.music); if (k === 'voice') setVoice(settings.voice); if (k === 'difficulty') Object.assign(g.difficulty, structuredClone(difficulties[settings.difficulty])); }, () => g.shift.running || g.shift.over);
   setMusic(settings.music); setVoice(settings.voice);
-  setupFeedback(g); flushQueue();
+  setupFeedback(g); setupCrashReports(g); flushQueue();
   const input = createInput($('c') as HTMLCanvasElement, () => g.action?.run());
   if (params.get('dev') === '1') import('./ui/devpanel').then((m) => m.setupDevPanel(g));
 
