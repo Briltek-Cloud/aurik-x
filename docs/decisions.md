@@ -53,3 +53,4 @@ Newest at the bottom. Owner: Tekena.
 - **Share cards:** players can share a shift score card (score, badge, nickname) to WhatsApp, LinkedIn and others (to build).
 - **Achievements:** beyond the score, e.g. "fixed a blower trip in under a minute", "ten shifts with no safety alarm" (to build).
 - **Progression:** challenges get harder as players improve; new faults unlock only after the easier ones are mastered (to build, data-driven: each challenge lists what it needs unlocked first).
+- **Game catalog ("database" of how the game works):** docs/game-catalog.md lists the layers (stage → scenario → challenge → equipment), difficulty levels, every challenge, goals, equipment and chemistry. It is generated from the data files, and the tests fail if it is out of date, so it always matches the real game.

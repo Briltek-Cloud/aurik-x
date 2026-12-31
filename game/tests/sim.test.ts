@@ -3,6 +3,8 @@ import { issues, ScenarioSchema, DifficultySchema, parse } from '../src/core/con
 import { scenarios, difficulties, theme, flags } from '../src/core/data';
 import { createShift, stepChemistry, dueFaults, scoreShift, finalRecovery } from '../src/sim/shift';
 import { Bus } from '../src/core/events';
+import { buildCatalog } from '../scripts/catalog';
+import { readFileSync } from 'node:fs';
 
 const sc = scenarios['leach-day-shift'];
 const d = difficulties['operator'];
@@ -60,5 +62,11 @@ describe('event bus', () => {
     const b = new Bus(); let ok = 0; const err = console.error; console.error = () => {};
     b.on('x', () => { throw new Error('boom'); }); b.on('x', () => ok++); b.emit('x'); console.error = err;
     expect(ok).toBe(1);
+  });
+});
+
+describe('game catalog', () => {
+  it('docs/game-catalog.md matches the data files (run npm run catalog)', () => {
+    expect(readFileSync(new URL('../../docs/game-catalog.md', import.meta.url), 'utf8')).toBe(buildCatalog());
   });
 });
