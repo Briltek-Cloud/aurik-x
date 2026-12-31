@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;height:100%;background:#0d0d0c;overflow:hidden;font-family:Inter,system-ui,Arial,sans-serif}
+#c{position:absolute;inset:0}
+.hud{position:absolute;color:#F5F1E6}
+.top{top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:linear-gradient(#0d0d0ccc,#0d0d0c00)}
+.brand{font:700 26px Georgia,serif;color:#E8B23A;letter-spacing:1px}
+.brand small{font:400 14px Arial;color:#C9C3B4;margin-left:10px;letter-spacing:0}
+.pill{background:#121211cc;border:1px solid #3A372F;border-radius:12px;padding:8px 14px;font-size:15px;margin-left:8px}
+.kpis{top:76px;left:28px;display:flex;gap:10px}
+.k{background:#121211d9;border:1px solid #3A372F;border-radius:12px;padding:10px 14px;min-width:118px}
+.k b{display:block;font-size:22px;color:#E8B23A;margin-top:2px}.k span{font-size:12px;color:#C9C3B4}
+.k.ok b{color:#5BD08A}.k.warn b{color:#F08A3C}
+.tag{position:absolute;transform:translate(-50%,-100%);background:#121211e6;border:1px solid #E8B23A;color:#F5F1E6;font-size:12px;border-radius:8px;padding:5px 8px;white-space:nowrap}
+.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5BD08A;margin-right:6px}
+.tag.alarm{border-color:#F08A3C}.tag.alarm i{background:#F08A3C}
+.panel{right:28px;top:76px;width:300px;background:#121211e6;border:1px solid #3A372F;border-radius:16px;padding:16px 18px}
+.panel h3{margin:0 0 4px;font:700 18px Georgia,serif;color:#F5F1E6}.panel p{margin:0 0 10px;color:#C9C3B4;font-size:13px}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-top:1px solid #2A2924}
+.row b{color:#F08A3C}
+.btn{margin-top:12px;display:flex;gap:8px}.btn span{flex:1;text-align:center;background:#E8B23A;color:#121211;border-radius:10px;padding:9px;font-weight:600;font-size:14px}.btn span.o{background:none;color:#F5F1E6;border:1px solid #3A372F}
+.coach{left:28px;bottom:26px;max-width:520px;background:#2A2310e6;border:1px solid #8A6410;border-radius:14px;padding:12px 16px;font-size:15px;color:#F5F1E6}
+.coach b{color:#E8B23A}
+.hint{right:28px;bottom:26px;color:#C9C3B4;font-size:13px;background:#121211cc;border-radius:10px;padding:8px 12px}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<div class="hud top"><div class="brand">Aurik X<small>3D plant view · Process · Night shift</small></div><div><span class="pill">Shift 03:42 / 12:00</span><span class="pill">2D view</span><span class="pill">Setup</span></div></div>
+<div class="hud kpis">
+<div class="k"><span>Recovery</span><b>86.2%</b></div>
+<div class="k"><span>pH</span><b>10.6</b></div>
+<div class="k warn"><span>Dissolved O₂</span><b>4.1 mg/L</b></div>
+<div class="k"><span>Free NaCN</span><b>240 ppm</b></div>
+<div class="k ok"><span>Safety</span><b>Clear</b></div>
+</div>
+<div class="hud panel"><h3>LT-103 · Leach tank 3</h3><p>Agitated tank · 6 h residence</p>
+<div class="row"><span>Dissolved O₂</span><b>4.1 mg/L</b></div>
+<div class="row"><span>pH</span><span>10.6</span></div>
+<div class="row"><span>Gold dissolved</span><span>71%</span></div>
+<div class="row"><span>Agitator</span><span>Running</span></div>
+<div class="btn"><span>Raise air</span><span class="o">Isolate</span></div></div>
+<div class="hud coach"><b>Coach (Tekena):</b> “Oxygen is dropping in tank 3. Walk over to the air blower and check it before the gold stops dissolving.”</div>
+<div class="hud hint">Drag to look around · tap equipment for its panel</div>
+<div id="tags"></div>
+<script type="module">
+import * as THREE from 'three';
+const Q=new URLSearchParams(location.search);const BG=Q.get('bg')==='1',DAY=Q.get('day')==='1',CAM=Q.get('cam')||'wide';if(BG){document.querySelectorAll('.hud').forEach(e=>e.style.display='none')}
+const W=innerWidth,H=innerHeight;
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.5;
+const s=new THREE.Scene();s.background=new THREE.Color(0x14130f);s.fog=new THREE.Fog(0x14130f,55,120);
+const cam=new THREE.PerspectiveCamera(38,W/H,0.1,300);if(CAM==='close'){cam.position.set(16,13,24);cam.lookAt(2,4,0);}else if(CAM==='portrait'){cam.fov=50;cam.updateProjectionMatrix();cam.position.set(26,36,58);cam.lookAt(-2,-2,4);}else if(CAM==='left'){cam.position.set(-6,26,50);cam.lookAt(-3,0,2);}else{cam.position.set(30,30,52);cam.lookAt(-1,-2,4);}
+s.add(new THREE.HemisphereLight(0xfff0d6,0x3a3226,1.1));
+const sun=new THREE.DirectionalLight(0xffd9a0,2.2);sun.position.set(-30,40,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45});s.add(sun);
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:0.75,metalness:0.1,...o});
+const add=(g,m,x,y,z,cast=true)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;s.add(o);return o};
+// ground
+add(new THREE.PlaneGeometry(220,220),M(0x7a6548,{roughness:1}),0,0,0,false).rotation.x=-Math.PI/2;
+// concrete pad + bund
+add(new THREE.BoxGeometry(44,0.4,16),M(0x8d877c),0,0.2,0);
+const wall=M(0x9b958a);
+add(new THREE.BoxGeometry(44,1.4,0.5),wall,0,1.1,8);add(new THREE.BoxGeometry(44,1.4,0.5),wall,0,1.1,-8);
+add(new THREE.BoxGeometry(0.5,1.4,16),wall,22,1.1,0);add(new THREE.BoxGeometry(0.5,1.4,16),wall,-22,1.1,0);
+// tanks
+const steel=M(0xe2ded4,{metalness:0.25,roughness:0.45}),rim=M(0x3f3c36,{metalness:0.5,roughness:0.4}),gold=M(0xE8B23A,{metalness:0.7,roughness:0.3});
+const tx=[-14,-5,4,13],tanks=[];
+tx.forEach((x,i)=>{
+ const t=add(new THREE.CylinderGeometry(3.6,3.6,7,40),steel,x,3.9,0);tanks.push(t);
+ add(new THREE.CylinderGeometry(3.75,3.75,0.35,40),rim,x,7.5,0);
+ add(new THREE.BoxGeometry(8,0.25,1.2),rim,x,7.8,0); // bridge
+ add(new THREE.BoxGeometry(1.2,1.0,1.2),i==2?M(0xF08A3C):gold,x,8.4,0); // motor
+ add(new THREE.CylinderGeometry(0.15,0.15,7,8),rim,x,4.2,0);
+ // ladder
+ add(new THREE.BoxGeometry(0.15,7,0.9),rim,x+3.75,3.9,1.6);
+});
+// launders between tanks
+for(let i=0;i<3;i++) add(new THREE.BoxGeometry(5.4,0.5,0.8),M(0x6d685f),(tx[i]+tx[i+1])/2,6.8,0);
+// walkway with railings
+const walk=add(new THREE.BoxGeometry(34,0.25,1.6),M(0x4a463f,{metalness:0.4}),-0.5,7.85,-4.6);
+for(let x=-17;x<=16;x+=2){add(new THREE.BoxGeometry(0.08,1.1,0.08),gold,x,8.5,-5.35,false);}
+add(new THREE.BoxGeometry(34,0.08,0.08),gold,-0.5,9.05,-5.35,false);
+// air blower + pipe
+add(new THREE.BoxGeometry(4,2.4,3),M(0x2f6f96),-17,1.6,12);
+const pipeM=M(0x6aa7d6,{metalness:0.5,roughness:0.4});
+add(new THREE.CylinderGeometry(0.3,0.3,26,12),pipeM,-1,9.2,-7).rotation.z=Math.PI/2;
+add(new THREE.CylinderGeometry(0.3,0.3,9,12),pipeM,-17,4.4,10.4);add(new THREE.CylinderGeometry(0.3,0.3,17,12),pipeM,-17,8.9,1.9).rotation.x=Math.PI/2;
+tx.forEach(x=>{const p=add(new THREE.CylinderGeometry(0.22,0.22,7.5,10),pipeM,x,8.4,-3.6);p.rotation.x=Math.PI/2.6});
+// lime silo
+add(new THREE.CylinderGeometry(2,2,9,28),M(0xdedad0),-29,6.5,2);add(new THREE.ConeGeometry(2,2.5,28),M(0xdedad0),-29,0.9,2).rotation.x=Math.PI;
+add(new THREE.CylinderGeometry(0.2,0.2,3,6),rim,-29,1,2);
+// carbon columns
+for(let i=0;i<3;i++){add(new THREE.CylinderGeometry(1.1,1.1,6,24),M(0x2b2b2b,{metalness:0.3}),26+i*0,3.4,-5+i*3.4);}
+// tailings pond + gold room
+add(new THREE.BoxGeometry(14,0.15,10),M(0x6b6455,{roughness:0.2,metalness:0.2}),8,0.1,20,false);
+add(new THREE.BoxGeometry(6,3.2,5),M(0x3a3732),30,1.8,10);add(new THREE.BoxGeometry(6.4,0.3,5.4),gold,30,3.5,10);
+// ore stockpile
+const pile=add(new THREE.ConeGeometry(5,4,30),M(0x7a5c3e,{roughness:1}),-30,2,12);
+// operator figure
+const op=new THREE.Group();const vest=M(0xF2C230),skin=M(0x4a2f22);
+const b1=new THREE.Mesh(new THREE.CapsuleGeometry(0.35,0.9,4,8),vest);b1.position.y=1.2;op.add(b1);
+const hd=new THREE.Mesh(new THREE.SphereGeometry(0.28,16,12),skin);hd.position.y=2.05;op.add(hd);
+const hat=new THREE.Mesh(new THREE.SphereGeometry(0.31,16,8,0,Math.PI*2,0,Math.PI/2),M(0xffffff));hat.position.y=2.12;op.add(hat);
+op.position.set(0,0.4,10.5);op.traverse(o=>o.castShadow=true);s.add(op);
+// lamp lights
+[[-14,10,0],[4,10,0],[30,6,10]].forEach(([x,y,z])=>{const l=new THREE.PointLight(0xffc870,40,30);l.position.set(x,y,z);s.add(l)});
+if(DAY){s.background=new THREE.Color(0xbfcfd9);s.fog=new THREE.Fog(0xbfcfd9,70,160);sun.color.set(0xfff6e6);sun.intensity=3.2;r.toneMappingExposure=1.15;}
+r.render(s,cam);
+// tags
+const tags=[['LT-101 Leach tank',tx[0],8.9,0],['LT-102',tx[1],8.9,0],['LT-103 · Low O₂',tx[2],10.4,0,1],['LT-104',tx[3],8.9,0],['AB-201 Air blower',-17,3.2,12],['Lime silo',-29,6,2],['Carbon columns',26,7,-1.6],['Gold room',27.5,4,10],['Tailings pond',8,0.6,20],['You',0,2.7,10.5]];
+const box=document.getElementById('tags');window.tagpos=[];
+for(const [txt,x,y,z,al] of tags){const v=new THREE.Vector3(x,y,z).project(cam);const d=document.createElement('div');d.className='tag'+(al?' alarm':'');d.innerHTML='<i></i>'+txt;d.style.left=((v.x+1)/2*W)+'px';d.style.top=((1-v.y)/2*H)+'px';window.tagpos.push({t:txt,x:(v.x+1)/2*W,y:(1-v.y)/2*H,al:!!al});if(!BG)box.appendChild(d);}
+window.done=true;
+</script></body></html>

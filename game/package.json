@@ -1,0 +1,12 @@
+{
+  "name": "aurik-x",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aurik X gold value chain simulator (three.js)",
+  "scripts": {
+    "build": "rm -rf dist && mkdir -p dist && esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=dist/main.js && cp index.html dist/ && cp -r public/assets dist/",
+    "serve": "cd dist && python3 -m http.server 8080"
+  },
+  "dependencies": { "postprocessing": "6.36.4", "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.24.0" }
+}

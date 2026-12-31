@@ -1,0 +1,13 @@
+# Aurik X decisions log
+Newest at the bottom. Owner: Tekena.
+
+## 31 Dec 2026
+- **Name:** Aurik X (only Aurik X and Aurik AI keep brand names on the website).
+- **Logo:** concept 04 "Bevelled Exchange" — gold-bar X, one bar passing over the other with a gap. Wordmark: AURIK in Cinzel 600 + X at ~1.25× cap height, tight gap. File: media/brand/aurikx-x-mark.svg.
+- **Funding:** runs on Aurik AI credits. Membership: Student (free) and Professional ($15/month, Polar checkout link in the Briltek Cloud org, tagged brand=aurik-prime).
+- **Offer approved:** Prime includes Aurik X (all released stages), monthly AI credits, Academy, weekly challenge/leaderboard, tools. Guarantee approved. Custom plant (premium) approved. School & cooperative packs approved. Student edition free.
+- **Voice:** Tekena's own cloned voice is the guide (ElevenLabs voice "Tekena"). Only the 7 slice lines exist; no more voices until asked.
+- **Route:** build the 3D version in the browser (three.js, stylised realism). Host on Cloudflare Pages, embed at aurikprime.com/simulator/app.
+- **World:** Savanna Day (red Tanzanian earth, acacias, blue sky).
+- **Slice approved ("perfect")**, then added: calm background music, voice-overs, arrow controls.
+- **Repository:** Briltek-Cloud/aurik-x (private) holds everything; all Aurik X work goes through it.
