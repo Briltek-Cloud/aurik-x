@@ -21,3 +21,4 @@ Newest at the bottom. Owner: Tekena.
 - **Always signed in:** no one can play Aurik X without signing in (00:36).
 - **Feedback validation:** Claude criticises and validates every request (real bug or real gap?) before any fix; Tekena reviews a daily list and approves before anything is implemented; Claude confirms after. Replaces the earlier auto-ship idea (00:36).
 - **Built v0.2.0** (component architecture, settings checker, difficulty levels, settings menu, in-game feedback, sign-in gate, tests, gated deploy with release tags). Website: sign-in card on /aurik-x/app, game handshake (member id + first name only), table `aurikx_feedback` (10 per member per hour). Daily feedback review scheduled at 06:59 EAT; nothing ships without Tekena's approval.
+- **Player name in game = a nickname the member chooses** (not their real or first name). Asked for on first play, changeable in their profile (00:48).
