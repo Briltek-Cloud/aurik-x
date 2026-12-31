@@ -33,7 +33,7 @@ Open `?q=low|med|high` to force a quality level.
 - Guided first shift, male/female operator the player names, Starter/Operator/Expert, pause, fast-forward, plant sounds and alarms, Tekena's voice and calm music.
 - Challenges that unlock with mastery, achievements, shift report and share card; results saved with their game version.
 - In-game feedback and automatic crash reports; a daily review of every comment, and nothing ships without Tekena's approval.
-- How it works: docs/architecture.md · everything in the game: docs/game-catalog.md · decisions: docs/decisions.md · challenges: docs/challenges.md.
+- The world: docs/world-bible.md · how it works: docs/architecture.md · everything in the game: docs/game-catalog.md · decisions: docs/decisions.md · challenges: docs/challenges.md.
 
 ## Rules
 - Everything for Aurik X lives here. No Aurik X work only in chats, artifacts or Lovable.
