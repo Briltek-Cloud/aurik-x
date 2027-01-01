@@ -76,3 +76,4 @@ Newest at the bottom. Owner: Tekena.
 - **Academy renamed to Learn (02:06):** menu "Learn", lessons at /learn/<lesson-slug> with the same slugs as before, so links already posted in videos work. /academy removed. Member dashboard → /account, admin → /admin, Aurik X settings → /admin/aurik-x.
 - **Learn rename done (website):** /learn and /learn/<lesson-slug> live; /account, /account/certificate/<code>, /admin, /admin/aurik-x; no redirects anywhere.
 - **Aurik X has its own account controls (08:03):** the app must work as its own product away from the website: avatar menu (profile & progress, settings, feedback, guided shift, account, leave) and a profile page. The website now sends the member's plan with the session. Built in v0.6.0.
+- **Polar return address fixed (08:09):** the Aurik Prime $15 checkout link now returns buyers to https://aurikprime.com/membership?joined=1 (was /prime, removed in the clean-up). Docs updated to the new website addresses.

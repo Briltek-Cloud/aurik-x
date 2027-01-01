@@ -8,7 +8,7 @@ Aurik X is one browser simulator for the whole gold value chain (Exploration, Mi
 
 - **First release:** the Process stage, a leach-train shift, 2D flowsheet, phone and desktop, voice guide on.
 - **Working prototype:** [Aurik X layout](https://claude.ai/artifact/XZdyobLvNaSEfGqMK6UPBs) (tagged equipment, live panels, faults, trends, shift report).
-- **Build route:** Claude builds and tests the simulator in its own repo; one Lovable job then embeds it at aurikprime.com/simulator behind login, Prime and credits.
+- **Build route:** Claude builds and tests the simulator in its own repo; one Lovable job then embeds it at aurikprime.com/aurik-x/app behind login, Prime and credits.
 
 ## The complete product
 

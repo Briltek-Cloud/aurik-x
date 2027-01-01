@@ -1,5 +1,5 @@
 # Feedback loop (approved 1 Jan 2027)
-1. **Collect (signed-in players only).** Aurik X can only be played while signed in on aurikprime.com. A "Feedback" button in the game (and on aurikprime.com/simulator) saves a rating, category and comment, plus automatic context (scenario, difficulty, game time, device, quality, fps, game version), to the website table `aurikx_feedback`, linked to the signed-in member.
+1. **Collect (signed-in players only).** Aurik X can only be played while signed in on aurikprime.com. A "Feedback" button in the game (and on aurikprime.com/aurik-x) saves a rating, category and comment, plus automatic context (scenario, difficulty, game time, device, quality, fps, game version), to the website table `aurikx_feedback`, linked to the signed-in member.
 2. **Validate (scheduled review).** Claude reads new feedback and challenges every item before anything is changed:
    - Is it real? Reproduce it from the context, the code and the data (bug), or check it against the plan, the curriculum and the competitors (gap).
    - Is it already done, already planned, a duplicate, a misunderstanding, or a personal preference that would hurt other players?
