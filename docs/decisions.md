@@ -82,3 +82,4 @@ Newest at the bottom. Owner: Tekena.
 - **Join vs membership (10:47):** on the website, Join = free account; membership = paid, only from /membership.
 - **Free trial of Aurik X (11:40):** free accounts can play the guided first shift (tutorial). When it ends (or is skipped) a "Guided shift complete · Become a member" card shows, linking to /membership; other shifts are locked for free accounts. Plans treated as free come from data/flags.json `freePlans` (default ["free"], case-insensitive). Bio CTA: "Join to try our Aurik X simulator". Built in v0.7.0.
 - **Global wording (11:45):** day-shift intro no longer names a country ("out in the bush"), in line with the worldwide brand.
+- **Aurik X page hero (12:14):** exactly two buttons: "Try the demo" (free guided shift) and "Join the waitlist" (full launch 2027, new aurikx_waitlist table, admin export). Removed "Explore the five stages" and the members-feedback line under the buttons.
