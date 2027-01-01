@@ -23,6 +23,7 @@ import { loadSettings, setupSettingsUI } from './ui/settings';
 import { setupFeedback, flushQueue, setupCrashReports } from './ui/feedback';
 import { waitForSignIn, showGate } from './ui/gate';
 import { setupHome } from './ui/home';
+import { setupProfile } from './ui/profile';
 import { startTutorial, tutorialSystem } from './systems/tutorial';
 import { loadProgress, flushResults } from './systems/progress';
 import { unlockedFaults, scenarioUnlocked } from './sim/progress';
@@ -101,6 +102,7 @@ async function boot() {
   });
   $('introTitle').textContent = scenario.title.replace(/ · .*$/, ''); $('introText').textContent = scenario.intro;
   setupHome(() => { $('home').classList.remove('on'); $('intro').classList.add('on'); });
+  setupProfile(g, (member as any).plan, () => $('setTut').click());
   $('homeHi').textContent = `${progress.shifts > 0 ? 'Welcome back' : 'Welcome'}, ${profile.name}`;
   flushResults(progress);
   let tutNext = false; try { tutNext = localStorage.getItem('aurikx.tutorialNext') === '1'; } catch { /* */ }

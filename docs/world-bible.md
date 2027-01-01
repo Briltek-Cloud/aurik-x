@@ -55,5 +55,7 @@ Exploration → Mining → **Processing (playable now)** → Refining → Market
 ## 10. The app's welcome screen
 **Live.** After signing in, players land on a welcome screen: "Welcome, <name>" ("Welcome back" after their first shift) and one card per simulator in the gold value chain: Exploration, Mining, Processing, Refining, Marketing and Full chain. Each card has an icon, a one-line description and Play or Coming soon. Processing (the leach plant) is playable; the others are placeholders for the simulators that will complete the chain. Cards come from `game/data/stages.json`. Choosing Processing opens a short setup (shift, operator, difficulty) with "How to play" folded away to keep text minimal.
 
+**The app's own account menu (Live, v0.6.0):** a gold avatar (the player's initial) at the top right of the welcome, setup and report screens opens: name and plan (Professional / Student / Free, sent by the website), Profile & progress, Settings, Send feedback, Play the guided shift, My account on aurikprime.com, and Leave Aurik X. Profile & progress shows shifts played, safe-shift streak, badges earned, best score per shift and difficulty, each challenge's mastery, and all badges (earned or locked). During a shift the in-game bar keeps Pause, Feedback and Settings.
+
 ## 11. Ground rules
 Web-first and light (mid-range phones from the last ~4 years); always signed in; landscape on phones; English only for now; offline play once a shift starts; nothing about real plant security or gold handling procedures is shown.

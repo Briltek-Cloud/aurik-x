@@ -66,6 +66,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#121211;font-family:In
 @media (max-width:760px){#pad{width:150px;height:150px;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}#pad button{width:46px;height:46px;font-size:20px;border-radius:13px}#coach{bottom:190px;max-width:calc(100vw - 28px)}#act{left:auto;right:16px;transform:none;bottom:24px;min-width:130px;height:56px;font-size:15px}.rot{bottom:92px}.snd{top:auto;bottom:auto;top:max(12px,env(safe-area-inset-top))}}
 
 body:has(.ov.on) .snd{display:none}
+body:not(:has(#home.on)):not(:has(#intro.on)):not(:has(#report.on)) #account{display:none}
 #gate .card{text-align:center}#gate a.go{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .pick{display:flex;gap:8px;margin:10px 0 4px}.pick button{flex:1;height:44px;border-radius:12px;border:1px solid #3A372F;background:#1F1E1A;color:#F5F1E6;font:600 14px Inter,Arial,sans-serif;cursor:pointer}
 #opName{width:100%;height:44px;margin-top:6px;background:#1F1E1A;color:#F5F1E6;border:1px solid #3A372F;border-radius:12px;padding:0 12px;font:15px Inter,Arial,sans-serif;user-select:text}
@@ -95,6 +96,24 @@ body:has(.ov.on) .snd{display:none}
 .lead{margin:0 0 6px}.lbl{margin:12px 0 0;font-weight:700;font-size:14px}
 .how{margin-top:12px;color:#8C8676;font-size:13px}.how summary{cursor:pointer}.how p{font-size:13px!important;color:#8C8676!important}
 @media (max-width:760px){#homeGrid{grid-template-columns:repeat(3,1fr);gap:8px}.scard{padding:12px 8px}.scard svg{width:34px;height:34px}.scard span{display:none}.scard b{font-size:15px}#home h1{font-size:26px}#home .brandmark{font-size:16px}#homeTag{margin:2px 0 10px;font-size:13px}}
+#profile,#settings,#feedback,#paused{z-index:40}
+#account{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:30}
+.avatar-face{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#E8B23A;color:#121211;font:700 17px Inter,Arial,sans-serif;flex:none}
+.avatar-face.big{width:56px;height:56px;font-size:24px}
+#acBtn{width:46px;height:46px;border-radius:50%;border:2px solid #E8B23A55;background:#121211cc;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#acBtn[aria-expanded=true]{border-color:#E8B23A}
+#acMenu{display:none;position:absolute;right:0;top:54px;width:250px;background:#1c1b18;border:1px solid #3A372F;border-radius:14px;padding:6px;box-shadow:0 18px 40px #0009}
+#acMenu.on{display:block}
+.acWho{display:flex;gap:10px;align-items:center;padding:8px 10px 10px;border-bottom:1px solid #3A372F;margin-bottom:4px}.acWho b{display:block;font-size:15px}.acWho small{display:block;color:#E8B23A;font-weight:600;font-size:12px}
+#acMenu button,#acMenu a{display:flex;align-items:center;width:100%;min-height:42px;padding:0 10px;border:0;border-radius:8px;background:none;color:#F5F1E6;font:500 14px Inter,Arial,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+#acMenu button:hover,#acMenu a:hover{background:#2A2924}#acMenu hr{border:0;border-top:1px solid #3A372F;margin:4px 0}#acMenu a{color:#C9C3B4}
+body.playing #account{top:auto;bottom:max(12px,env(safe-area-inset-bottom));right:auto;left:50%;transform:translateX(-50%);display:none}
+.card.wide{width:min(620px,94vw);max-height:90vh;overflow:auto}
+.profHead{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.plist{list-style:none;padding:0;margin:6px 0 0}.plist li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid #2A2924;border-radius:10px;margin:5px 0;font-size:14px}
+.plist li b{color:#E8B23A}.plist li.done{border-color:#8A6410}.plist li.muted{opacity:.55}.plist li.muted b{color:#C9C3B4}
+.plist.badges{display:grid;grid-template-columns:1fr 1fr;gap:6px}.plist.badges li{flex-direction:column;margin:0}.plist.badges small{color:#8C8676;font-size:12px}
+@media (max-width:760px){.plist.badges{grid-template-columns:1fr}}
 #rNotes{list-style:none;padding:0;margin:10px 0;display:none}#rNotes li{background:#2A2310;border:1px solid #8A6410;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px}
 @media (max-width:760px){#tut{top:auto;bottom:250px}}
 #who{font-size:12px;color:#8C8676;margin-top:8px}
@@ -127,6 +146,27 @@ body:has(.ov.on) .snd{display:none}
 <div id="panel"><button id="panelX" aria-label="Close">×</button><h3 id="panelT">LT-103</h3>
   <div class="r"><span>Dissolved O₂</span><b id="pO2">–</b></div><div class="r"><span>pH</span><b id="pPH">–</b></div><div class="r"><span>Gold dissolved</span><b id="pX">–</b></div>
   <p class="note" style="margin:8px 0 0">Teaching model, not plant design.</p></div>
+<div id="account">
+  <button id="acBtn" aria-label="Account menu" aria-expanded="false"><span class="avatar-face">?</span></button>
+  <div id="acMenu" role="menu">
+    <div class="acWho"><span class="avatar-face">?</span><div><b id="acName"></b><small id="acPlan"></small></div></div>
+    <button id="acProfile" role="menuitem">Profile &amp; progress</button>
+    <button id="acSettings" role="menuitem">Settings</button>
+    <button id="acFeedback" role="menuitem">Send feedback</button>
+    <button id="acTutorial" role="menuitem">Play the guided shift</button>
+    <hr>
+    <a id="acAccount" role="menuitem" target="_top" rel="noopener">My account on aurikprime.com</a>
+    <a id="acSite" role="menuitem" target="_top" rel="noopener">Leave Aurik X</a>
+  </div>
+</div>
+<div class="ov" id="profile"><div class="card wide">
+  <button class="x" id="profClose" aria-label="Close">×</button>
+  <div class="profHead"><span class="avatar-face big">?</span><div><h1 id="profName" style="font-size:28px;margin:0"></h1><p class="note" id="profOp" style="margin:2px 0 0"></p></div></div>
+  <div class="grid" id="profStats"></div>
+  <p class="lbl">Best scores</p><ul class="plist" id="profBest"></ul>
+  <p class="lbl">Challenges</p><ul class="plist" id="profChal"></ul>
+  <p class="lbl">Badges</p><ul class="plist badges" id="profBadges"></ul>
+</div></div>
 <div class="ov on" id="home"><div class="home">
   <p class="brandmark">AURIK X</p><h1 id="homeHi">Welcome</h1><p id="homeTag"></p>
   <div id="homeGrid"></div>

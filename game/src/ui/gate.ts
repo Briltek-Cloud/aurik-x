@@ -2,7 +2,7 @@
 // The site sends {type:'aurikx-session', member} after the game says it is ready.
 // Local development (localhost) is allowed for building and tests.
 import type { Flags } from '../core/config';
-export type Member = { id: string; name?: string } | null;
+export type Member = { id: string; name?: string; plan?: string } | null;
 export type Session = { member: Member; progress?: unknown; config?: unknown };
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 export const embedded = window.parent !== window;
