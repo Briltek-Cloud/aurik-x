@@ -25,7 +25,7 @@ _Generated from `game/data/` by `npm run catalog`. Do not edit by hand: change t
 
 File `data/scenarios/leach-day-shift.json` · id `leach-day-shift` · 12 plant hours per shift.
 
-You are the operator of a small gold leach plant in the Tanzanian bush. Keep the gold dissolving for the whole shift.
+You are the operator of a small gold leach plant out in the bush. Keep the gold dissolving for the whole shift.
 
 ### Challenges
 

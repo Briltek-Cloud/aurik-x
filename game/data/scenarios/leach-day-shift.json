@@ -2,7 +2,7 @@
   "id": "leach-day-shift",
   "title": "Leach plant · Day shift",
   "area": "Processing · Day shift",
-  "intro": "You are the operator of a small gold leach plant in the Tanzanian bush. Keep the gold dissolving for the whole shift.",
+  "intro": "You are the operator of a small gold leach plant out in the bush. Keep the gold dissolving for the whole shift.",
   "clockHours": 12,
   "playerStart": {
     "x": 0,

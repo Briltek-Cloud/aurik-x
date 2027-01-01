@@ -96,7 +96,8 @@ body:not(:has(#home.on)):not(:has(#intro.on)):not(:has(#report.on)) #account{dis
 .lead{margin:0 0 6px}.lbl{margin:12px 0 0;font-weight:700;font-size:14px}
 .how{margin-top:12px;color:#8C8676;font-size:13px}.how summary{cursor:pointer}.how p{font-size:13px!important;color:#8C8676!important}
 @media (max-width:760px){#homeGrid{grid-template-columns:repeat(3,1fr);gap:8px}.scard{padding:12px 8px}.scard svg{width:34px;height:34px}.scard span{display:none}.scard b{font-size:15px}#home h1{font-size:26px}#home .brandmark{font-size:16px}#homeTag{margin:2px 0 10px;font-size:13px}}
-#profile,#settings,#feedback,#paused{z-index:40}
+#profile,#settings,#feedback,#paused,#trial{z-index:40}
+#trialJoin{text-decoration:none;display:flex;align-items:center;justify-content:center}
 #account{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:30}
 .avatar-face{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#E8B23A;color:#121211;font:700 17px Inter,Arial,sans-serif;flex:none}
 .avatar-face.big{width:56px;height:56px;font-size:24px}
@@ -204,6 +205,13 @@ body.playing #account{top:auto;bottom:max(12px,env(safe-area-inset-bottom));righ
   <select id="fbCat" aria-label="Type of feedback"><option value="bug">Something is broken</option><option value="difficulty">Too hard or too easy</option><option value="idea">Idea or missing feature</option><option value="content">Mining or chemistry accuracy</option><option value="look">Look or sound</option><option value="other">Other</option></select>
   <textarea id="fbText" maxlength="1000" placeholder="What happened, or what would make Aurik X better?"></textarea>
   <button class="go" id="fbSend">Send feedback</button><p id="fbMsg"></p>
+</div></div>
+<div class="ov" id="trial"><div class="card" style="text-align:center">
+  <h1>AURIK X</h1><h2>Guided shift complete</h2>
+  <p>Nice work. That was your free guided shift.</p>
+  <p>Members run full day and night shifts with real faults, challenges, scores and badges.</p>
+  <a class="go" id="trialJoin" href="https://aurikprime.com/membership" target="_top">Become a member</a>
+  <p><button type="button" class="ghost" id="trialAgain">Play the guided shift again</button></p>
 </div></div>
 <div class="ov" id="gate"><div class="card">
   <h1>AURIK X</h1><h2>Sign in to play</h2>

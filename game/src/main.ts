@@ -39,6 +39,7 @@ async function boot() {
 
   const session = await waitForSignIn(flags); const member = session.member;
   if (!member) { showGate(flags); (window as any).__ready = 'gated'; return; }
+  if (isLocalDev && params.get('plan')) (member as any).plan = params.get('plan'); // local testing of plan rules only
   applyOverrides(session.config as any); // admin changes from the website, checked like the data files
   const progress = loadProgress(session.progress);
 
@@ -106,7 +107,15 @@ async function boot() {
   $('homeHi').textContent = `${progress.shifts > 0 ? 'Welcome back' : 'Welcome'}, ${profile.name}`;
   flushResults(progress);
   let tutNext = false; try { tutNext = localStorage.getItem('aurikx.tutorialNext') === '1'; } catch { /* */ }
-  const wantTutorial = shot == null && (progress.shifts === 0 || tutNext);
+  // free accounts: the guided first shift only; full shifts are for members
+  const trial = !!member.plan && flags.freePlans.includes(String(member.plan).toLowerCase());
+  const wantTutorial = shot == null && (trial || progress.shifts === 0 || tutNext);
+  if (trial) {
+    ($('trialJoin') as HTMLAnchorElement).href = flags.membershipUrl;
+    $('trialAgain').onclick = () => location.reload();
+    pickHost.querySelectorAll('button').forEach((b) => { if (!b.classList.contains('sel')) { b.disabled = true; b.textContent = '🔒 ' + b.textContent!.replace(/^🔒 /, ''); b.title = 'Members only'; } });
+    bus.on('tutorial.done', () => { g.shift.running = false; g.paused = true; $('trial').classList.add('on'); bus.emit('trial.done'); });
+  }
   $('setTut').onclick = () => { try { localStorage.setItem('aurikx.tutorialNext', '1'); } catch { /* */ } location.reload(); };
   $('again').onclick = () => location.reload();
   const voices = [...tutorialVoices(), scenario.coach.intro.voice, scenario.coach.endGood.voice, scenario.coach.endRetry.voice, ...scenario.faults.flatMap((f) => [f.startCoach.voice, f.fixCoach.voice])].filter(Boolean) as string[];

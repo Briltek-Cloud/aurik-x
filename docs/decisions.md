@@ -77,3 +77,8 @@ Newest at the bottom. Owner: Tekena.
 - **Learn rename done (website):** /learn and /learn/<lesson-slug> live; /account, /account/certificate/<code>, /admin, /admin/aurik-x; no redirects anywhere.
 - **Aurik X has its own account controls (08:03):** the app must work as its own product away from the website: avatar menu (profile & progress, settings, feedback, guided shift, account, leave) and a profile page. The website now sends the member's plan with the session. Built in v0.6.0.
 - **Polar return address fixed (08:09):** the Aurik Prime $15 checkout link now returns buyers to https://aurikprime.com/membership?joined=1 (was /prime, removed in the clean-up). Docs updated to the new website addresses.
+
+## 2027-01-01 (later)
+- **Join vs membership (10:47):** on the website, Join = free account; membership = paid, only from /membership.
+- **Free trial of Aurik X (11:40):** free accounts can play the guided first shift (tutorial). When it ends (or is skipped) a "Guided shift complete · Become a member" card shows, linking to /membership; other shifts are locked for free accounts. Plans treated as free come from data/flags.json `freePlans` (default ["free"], case-insensitive). Bio CTA: "Join to try our Aurik X simulator". Built in v0.7.0.
+- **Global wording (11:45):** day-shift intro no longer names a country ("out in the bush"), in line with the worldwide brand.
