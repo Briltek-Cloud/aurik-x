@@ -97,3 +97,6 @@ Newest at the bottom. Owner: Tekena.
 - **Versions:** dev first, production only when Tekena asks in the chat.
 - **No new voice or video for now:** on-screen prompts and simple sounds until the design is approved.
 - **Skills (18:06):** retryable skill tests inside every stage (equipment selection, equipment handling, plant design, mine design), each with its own badges and leaderboard; choices are run through the simulation to test efficiency. First skill: Exploration equipment selection.
+- **Hooks in bold (18:07):** every stage's loading page shows its hook in bold. Skills hook: "Try to beat your own design." (retry and beat your own best).
+- **Monetisation (18:10):** free to use to grow users; later a paywall (one switch) locks chosen extras (Expert, night shifts, unlimited skill tries, ranked boards, reports, multiplayer, team plans). Table in world bible 0e01. Paywall off in dev.
+- **Dev build 0.8.0 (2 Jan):** Exploration MVP (procedural ground, shift codes, 12 problems, scoring, equipment-selection skill), pick your mineral, induction before every shift (safety never skippable), hooks in bold, rename to Aurik, paywall switch (off). On the dev version only.

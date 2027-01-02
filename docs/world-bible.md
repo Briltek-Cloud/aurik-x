@@ -46,6 +46,33 @@ Skills live inside every stage (not a separate stage): focused, retryable tests 
 - **Each skill** has its own score, badges and leaderboard (for example "top equipment selector in Exploration").
 - **First skill (Dev):** Exploration equipment selection: choosing the right surveys and drilling method for the ground in each shift, scored in the shift report.
 
+## 0e00. Hooks on every loading page (Dev)
+Every stage and skill has one hook line. It is shown **in bold** on that stage's loading and induction page, every time.
+- Exploration: **Find the hidden gold before the money runs out.**
+- Processing: **Keep the gold flowing: recover every gram, safely.**
+- Skills: **Try to beat your own design.** (each retry is scored against your own best)
+
+## 0e01. Monetisation (Dev: paywall switch off)
+Aurik is **free to use**. First we grow users; later a paywall locks chosen extras, never the whole game.
+- **Phase 1, grow (now):** every stage and shift free with a free account. `flags.paywall` = false.
+- **Phase 2, convert (when Tekena says):** turn `flags.paywall` on. The features in `flags.paidFeatures` then need a paid membership; everything else stays free.
+
+| Feature | Free | Paid (when the paywall is on) |
+|---|---|---|
+| All stages at Starter and Operator | ✓ | ✓ |
+| Induction, guided shift, personal best, share card | ✓ | ✓ |
+| Expert difficulty | | ✓ |
+| Night shifts and extra scenarios | | ✓ |
+| Skill tests (equipment selection, design) and their badges | 1 try a day | unlimited |
+| Shift codes: play a friend's code | ✓ | ✓ |
+| Shift codes: create custom challenges for a team | | ✓ |
+| Leaderboards: see them | ✓ | ✓ |
+| Leaderboards: ranked entry, skill boards | | ✓ |
+| Full shift report download (PDF) and history | | ✓ |
+| Multiplayer plants (about 10 players) | | ✓ |
+| Company / school plans (many seats, admin view) | | ✓ |
+Prices and the switch date are Tekena's call. Paid features are chosen so free players still learn everything; members get depth, challenge and status.
+
 ## 0e. Leaderboards (Planned, website)
 Today Aurik is single-player with personal bests, badges and mastery. Planned: each player's rank, and a public leaderboard chart on the homepage, plus one board per skill; per stage and difficulty; weekly and all-time; filter by country; nicknames only; scores checked by the server; shift codes for fair same-shift challenges.
 

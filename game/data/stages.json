@@ -1,47 +1,53 @@
 {
-  "tagline": "Run a gold operation, one simulator at a time.",
+  "tagline": "Run a gold operation, one stage at a time.",
   "list": [
     {
       "id": "find",
       "title": "Exploration",
-      "line": "Sample the ground. Decide if it pays.",
+      "line": "Survey, sample and drill. Find the gold.",
       "icon": "find",
-      "status": "soon"
+      "status": "play",
+      "hook": "Find the hidden gold before the money runs out."
     },
     {
       "id": "mine",
       "title": "Mining",
       "line": "Plan the pit. Keep ore and waste apart.",
       "icon": "mine",
-      "status": "soon"
+      "status": "soon",
+      "hook": "Move the most ore with the least waste, safely."
     },
     {
       "id": "process",
       "title": "Processing",
       "line": "Run the leach plant. Fix faults fast.",
       "icon": "process",
-      "status": "play"
+      "status": "play",
+      "hook": "Keep the gold flowing: recover every gram, safely."
     },
     {
       "id": "recover",
       "title": "Refining",
       "line": "Carbon, elution, smelting and refining.",
       "icon": "recover",
-      "status": "soon"
+      "status": "soon",
+      "hook": "Turn loaded carbon into pure gold."
     },
     {
       "id": "value",
       "title": "Marketing",
       "line": "Weigh, assay and sell at the right price.",
       "icon": "value",
-      "status": "soon"
+      "status": "soon",
+      "hook": "Sell at the right price, with nothing lost."
     },
     {
       "id": "chain",
       "title": "Full chain",
       "line": "From the ground to the sale.",
       "icon": "chain",
-      "status": "soon"
+      "status": "soon",
+      "hook": "Run it all, from the ground to the sale."
     }
   ]
 }

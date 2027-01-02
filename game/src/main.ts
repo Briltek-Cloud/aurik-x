@@ -1,4 +1,4 @@
-// Aurik X boot: load data → check sign-in → build the world from prefabs → run the systems every frame.
+// Aurik boot: load data → check sign-in → build the world from prefabs → run the systems every frame.
 import * as THREE from 'three';
 import { theme, flags, difficulties, scenarios, progression, tutorial, applyOverrides, configInfo } from './core/data';
 import { issues } from './core/config';
@@ -23,6 +23,7 @@ import { loadSettings, setupSettingsUI } from './ui/settings';
 import { setupFeedback, flushQueue, setupCrashReports } from './ui/feedback';
 import { waitForSignIn, showGate } from './ui/gate';
 import { setupHome } from './ui/home';
+import { showInduction, showMineralPick, hookOf } from './ui/induction';
 import { setupProfile } from './ui/profile';
 import { startTutorial, tutorialSystem } from './systems/tutorial';
 import { loadProgress, flushResults } from './systems/progress';
@@ -42,6 +43,17 @@ async function boot() {
   if (isLocalDev && params.get('plan')) (member as any).plan = params.get('plan'); // local testing of plan rules only
   applyOverrides(session.config as any); // admin changes from the website, checked like the data files
   const progress = loadProgress(session.progress);
+  // monetisation (world bible 0e01): free to use; when the paywall switch is on, listed features need a paid plan
+  const freePlan = !!member.plan && flags.freePlans.includes(String(member.plan).toLowerCase());
+  const locked = (f: string) => flags.paywall && freePlan && flags.paidFeatures.includes(f);
+  // which stage to open: the home screen stores the choice, then reloads into that stage
+  let next: { stage?: string; mineral?: string; code?: string | null } | null = null;
+  try { next = JSON.parse(localStorage.getItem('aurik.next') || 'null'); localStorage.removeItem('aurik.next'); } catch { /* */ }
+  if (isLocalDev && params.get('stage')) next = { stage: params.get('stage')!, mineral: 'gold', code: params.get('code') };
+  if (next?.stage === 'find') {
+    const m = await import('./explore/main');
+    m.bootExplore({ member, progress, locked, version: VERSION, mineral: next.mineral || 'gold', code: next.code }); return;
+  }
 
   const settings = loadSettings(flags);
   let savedScen: string | null = null; try { savedScen = localStorage.getItem('aurikx.scenario'); } catch { /* */ }
@@ -96,19 +108,27 @@ async function boot() {
   const pickHost = $('scenPick'); pickHost.innerHTML = '';
   Object.values(scenarios).sort((a, b) => a.startHour - b.startHour).forEach((sc) => {
     const b = document.createElement('button'); b.type = 'button'; const open = scenarioUnlocked(sc, progress, progression);
-    b.textContent = (open ? '' : '🔒 ') + sc.title.replace(/^.*· /, ''); b.disabled = !open; b.classList.toggle('sel', sc.id === scenario.id);
+    const paid = sc.startHour >= 17 && locked('nightShifts'); const open2 = open && !paid;
+    b.textContent = (open2 ? '' : '🔒 ') + sc.title.replace(/^.*· /, ''); b.disabled = !open2; b.classList.toggle('sel', sc.id === scenario.id); if (paid) b.title = 'Members only';
     if (!open) b.title = `Master: ${sc.requires.map((r) => scenario.faults.find((f) => f.id === r)?.reportLabel.replace(/ response$/i, '') ?? r).join(', ')}`;
     b.onclick = () => { if (sc.id === scenario.id) return; try { localStorage.setItem('aurikx.scenario', sc.id); } catch { /* */ } location.reload(); };
     pickHost.appendChild(b);
   });
   $('introTitle').textContent = scenario.title.replace(/ · .*$/, ''); $('introText').textContent = scenario.intro;
-  setupHome(() => { $('home').classList.remove('on'); $('intro').classList.add('on'); });
+  // home → pick your mineral → the stage (Processing opens its setup card; Exploration reloads into its own stage)
+  setupHome((id) => { $('home').classList.remove('on'); showMineralPick(id, (mineral) => {
+    if (id === 'process') { $('intro').classList.add('on'); return; }
+    try { localStorage.setItem('aurik.next', JSON.stringify({ stage: id, mineral })); } catch { /* */ } location.reload();
+  }, () => $('home').classList.add('on')); });
+  $('introHook').textContent = hookOf('process');
+  if (locked('expert')) document.querySelectorAll<HTMLButtonElement>('[data-d="expert"]').forEach((b) => { b.disabled = true; b.textContent = '🔒 ' + b.textContent; b.title = 'Members only'; });
+  if (locked('expert') && settings.difficulty === 'expert') { settings.difficulty = 'operator'; Object.assign(g.difficulty, structuredClone(difficulties.operator)); }
   setupProfile(g, (member as any).plan, () => $('setTut').click());
   $('homeHi').textContent = `${progress.shifts > 0 ? 'Welcome back' : 'Welcome'}, ${profile.name}`;
   flushResults(progress);
   let tutNext = false; try { tutNext = localStorage.getItem('aurikx.tutorialNext') === '1'; } catch { /* */ }
   // free accounts: the guided first shift only; full shifts are for members
-  const trial = !!member.plan && flags.freePlans.includes(String(member.plan).toLowerCase());
+  const trial = locked('fullShifts'); // old "guided shift only" mode, only if the owner adds it to the paid list
   const wantTutorial = shot == null && (trial || progress.shifts === 0 || tutNext);
   if (trial) {
     ($('trialJoin') as HTMLAnchorElement).href = flags.membershipUrl;
@@ -119,7 +139,8 @@ async function boot() {
   $('setTut').onclick = () => { try { localStorage.setItem('aurikx.tutorialNext', '1'); } catch { /* */ } location.reload(); };
   $('again').onclick = () => location.reload();
   const voices = [...tutorialVoices(), scenario.coach.intro.voice, scenario.coach.endGood.voice, scenario.coach.endRetry.voice, ...scenario.faults.flatMap((f) => [f.startCoach.voice, f.fixCoach.voice])].filter(Boolean) as string[];
-  $('start').onclick = () => {
+  $('start').onclick = () => { $('intro').classList.remove('on'); showInduction('process', startShift); };
+  const startShift = () => {
     const nm = nameInput.value.trim().replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 20); profile.name = nm.length >= 2 ? nm : profile.name; g.nickname = profile.name;
     progress.profile = { character: profile.character, name: profile.name };
     // inside the website, go fullscreen on this click (the site no longer has its own Start cover); iPhones keep the site's full-window view

@@ -9,9 +9,32 @@
   "bloom": true,
   "feedback": true,
   "requireSignIn": true,
-  "allowedParents": ["https://aurikprime.com", "https://www.aurikprime.com", "https://*.lovable.app"],
+  "allowedParents": [
+    "https://aurikprime.com",
+    "https://www.aurikprime.com",
+    "https://*.lovable.app"
+  ],
   "signInUrl": "https://aurikprime.com/aurik-x/app",
   "membershipUrl": "https://aurikprime.com/membership",
-  "freePlans": ["free"],
-  "playerToggles": ["plantSounds", "music", "voice", "captions", "waypointArrow", "equipmentTags"]
+  "freePlans": [
+    "free"
+  ],
+  "playerToggles": [
+    "plantSounds",
+    "music",
+    "voice",
+    "captions",
+    "waypointArrow",
+    "equipmentTags"
+  ],
+  "paywall": false,
+  "paidFeatures": [
+    "expert",
+    "nightShifts",
+    "skillUnlimited",
+    "rankedBoards",
+    "reportDownload",
+    "multiplayer",
+    "teamCodes"
+  ]
 }

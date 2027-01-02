@@ -1,0 +1,55 @@
+{
+  "game": [
+    {
+      "title": "How to play",
+      "points": [
+        "Move: arrow pad on screen, or W A S D / arrow keys.",
+        "Look around: drag the screen, or use the turn buttons.",
+        "Act: walk up to equipment and press the gold button (or E).",
+        "Pause any time with the pause button, P or Esc. Settings and Feedback are in your account menu (top right)."
+      ]
+    }
+  ],
+  "stages": {
+    "process": {
+      "stage": {
+        "title": "Your shift: the leach plant",
+        "points": [
+          "Keep the tanks leaching: watch oxygen, pH and cyanide on the chips at the top.",
+          "When an alarm sounds, follow the orange arrow to the problem and fix it.",
+          "Your score comes from gold recovered, speed of fixes and working safely."
+        ]
+      },
+      "safety": {
+        "title": "Safety briefing",
+        "points": [
+          "Cyanide is deadly. Keep the pH high (alkaline) so no cyanide gas forms.",
+          "Wear your full PPE: hard hat, glasses, gloves, boots and hi-vis.",
+          "Never work alone on a tank leak: report it, isolate it, then fix it.",
+          "If you smell bitter almonds or feel dizzy, leave the area and raise the alarm."
+        ]
+      }
+    },
+    "find": {
+      "stage": {
+        "title": "Your shift: exploration",
+        "points": [
+          "Get your licence and meet the community first.",
+          "Buy surveys to see clues from above, then sample soil and rock on foot.",
+          "Drill the best targets (RC is cheap and fast; diamond core shows the rock).",
+          "Interpret: mark where the ore is, pick its grade and make the call. Then clean up.",
+          "Every shift the ground is new. Share your shift code to challenge a friend."
+        ]
+      },
+      "safety": {
+        "title": "Safety briefing",
+        "points": [
+          "Drill rigs: stay clear of rotating parts; only trained crew run the rig.",
+          "Heat, snakes and remote ground: carry water, a radio and a first-aid kit; never go alone.",
+          "Stop field work in storms and lightning.",
+          "Respect sacred sites and farmland. Plug every hole and restore the land when you leave."
+        ]
+      }
+    }
+  }
+}

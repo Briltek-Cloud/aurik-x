@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Aurik X · Leach plant shift (vertical slice)</title>
+<title>Aurik · Gold mining simulator</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#121211;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#F5F1E6;touch-action:none;user-select:none}
@@ -119,13 +119,27 @@ body.playing #account{top:auto;bottom:max(12px,env(safe-area-inset-bottom));righ
 @media (max-width:760px){#tut{top:auto;bottom:250px}}
 #who{font-size:12px;color:#8C8676;margin-top:8px}
 @media (max-width:760px){.snd button{padding:0 9px}}
+
+.hook{display:block;font-weight:800;color:#F5F1E6;font-size:18px;line-height:1.35;margin:6px 0 14px}
+#mineral .home,#induct .card{text-align:left}
+#mnGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.mcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 10px;border-radius:18px;border:1px solid #3A372F;background:#121211e6;color:#F5F1E6;cursor:pointer;font-family:Inter,Arial,sans-serif}
+.mcard i{font:800 30px Georgia,serif;font-style:normal;width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#1F1E1A;color:#8C8676}
+.mcard.play{border-color:#E8B23A}.mcard.play i{background:linear-gradient(135deg,#F6D27A,#C48A1E);color:#121211}
+.mcard b{font-size:17px}.mcard span{font-size:12px;color:#C9C3B4;text-align:center}.mcard:disabled{opacity:.55;cursor:default}
+#induct .card{border-color:#8A6410}#induct.safety .card{border-color:#F08A3C}#induct.safety #inTitle{color:#F08A3C}
+#inStep{font-size:12px;letter-spacing:2px;color:#E8B23A;font-weight:700;text-transform:uppercase}
+#inList li{margin:6px 0}
+#inAgreeRow{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px;font-weight:600}#inAgreeRow input{width:22px;height:22px;accent-color:#E8B23A}
+.go:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:760px){#mnGrid{grid-template-columns:1fr 1fr}.hook{font-size:16px}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="tags"></div>
 <div class="top">
-  <div class="brand"><b>AURIK X</b><span id="area">Processing · Day shift</span><strong id="clock">00:00</strong></div>
+  <div class="brand"><b>AURIK</b><span id="area">Processing · Day shift</span><strong id="clock">00:00</strong></div>
   <div class="chips">
     <div class="chip" id="cRec"><span>Recovery</span><b>–</b></div>
     <div class="chip" id="cPH"><span>pH</span><b>–</b></div>
@@ -157,7 +171,7 @@ body.playing #account{top:auto;bottom:max(12px,env(safe-area-inset-bottom));righ
     <button id="acTutorial" role="menuitem">Play the guided shift</button>
     <hr>
     <a id="acAccount" role="menuitem" target="_top" rel="noopener">My account on aurikprime.com</a>
-    <a id="acSite" role="menuitem" target="_top" rel="noopener">Leave Aurik X</a>
+    <a id="acSite" role="menuitem" target="_top" rel="noopener">Leave Aurik</a>
   </div>
 </div>
 <div class="ov" id="profile"><div class="card wide">
@@ -169,12 +183,12 @@ body.playing #account{top:auto;bottom:max(12px,env(safe-area-inset-bottom));righ
   <p class="lbl">Badges</p><ul class="plist badges" id="profBadges"></ul>
 </div></div>
 <div class="ov on" id="home"><div class="home">
-  <p class="brandmark">AURIK X</p><h1 id="homeHi">Welcome</h1><p id="homeTag"></p>
+  <p class="brandmark">AURIK</p><h1 id="homeHi">Welcome</h1><p id="homeTag"></p>
   <div id="homeGrid"></div>
 </div></div>
 <div class="ov" id="intro"><div class="card">
   <button class="back" id="setupBack" aria-label="Back to all simulators">← All simulators</button>
-  <h1 style="font-size:32px">Processing</h1><h2 id="introTitle">Leach plant</h2>
+  <h1 style="font-size:32px">Processing</h1><strong class="hook" id="introHook"></strong><h2 id="introTitle">Leach plant</h2>
   <p class="lead" id="introText"></p>
   <p class="lbl">Shift</p><div class="pick" id="scenPick"></div>
   <p class="lbl">Operator</p><div class="pick"><button type="button" data-char="male">Male</button><button type="button" data-char="female">Female</button></div>
@@ -203,20 +217,34 @@ body.playing #account{top:auto;bottom:max(12px,env(safe-area-inset-bottom));righ
   <h1 style="font-size:28px">Feedback</h1><h2>Tell us what to fix or add. Every comment is reviewed.</h2>
   <div id="fbStars"></div>
   <select id="fbCat" aria-label="Type of feedback"><option value="bug">Something is broken</option><option value="difficulty">Too hard or too easy</option><option value="idea">Idea or missing feature</option><option value="content">Mining or chemistry accuracy</option><option value="look">Look or sound</option><option value="other">Other</option></select>
-  <textarea id="fbText" maxlength="1000" placeholder="What happened, or what would make Aurik X better?"></textarea>
+  <textarea id="fbText" maxlength="1000" placeholder="What happened, or what would make Aurik better?"></textarea>
   <button class="go" id="fbSend">Send feedback</button><p id="fbMsg"></p>
 </div></div>
 <div class="ov" id="trial"><div class="card" style="text-align:center">
-  <h1>AURIK X</h1><h2>Guided shift complete</h2>
+  <h1>AURIK</h1><h2>Guided shift complete</h2>
   <p>Nice work. That was your free guided shift.</p>
   <p>Members run full day and night shifts with real faults, challenges, scores and badges.</p>
   <a class="go" id="trialJoin" href="https://aurikprime.com/membership" target="_top">Become a member</a>
   <p><button type="button" class="ghost" id="trialAgain">Play the guided shift again</button></p>
 </div></div>
 <div class="ov" id="gate"><div class="card">
-  <h1>AURIK X</h1><h2>Sign in to play</h2>
-  <p>Aurik X is for Aurik Prime members. Sign in on aurikprime.com and open the simulator from there.</p>
+  <h1>AURIK</h1><h2>Sign in to play</h2>
+  <p>Aurik is for Aurik Prime members. Sign in on aurikprime.com and open the simulator from there.</p>
   <a class="go" href="https://aurikprime.com/aurik-x/app" target="_top">Go to aurikprime.com</a>
+</div></div>
+<div class="ov" id="mineral"><div class="card wide">
+  <button class="back" id="mnBack">← All stages</button>
+  <p class="brandmark" style="margin:0;font:800 16px Georgia,serif;color:#E8B23A;letter-spacing:3px">AURIK · <span id="mnStage"></span></p>
+  <strong class="hook" id="mnHook"></strong>
+  <h1 style="font-size:28px;color:#F5F1E6;letter-spacing:0">Pick your mineral</h1>
+  <div id="mnGrid"></div>
+</div></div>
+<div class="ov" id="induct"><div class="card">
+  <span id="inStep"></span><strong class="hook" id="inHook"></strong>
+  <h1 id="inTitle" style="font-size:26px;letter-spacing:0"></h1>
+  <ul id="inList"></ul>
+  <label id="inAgreeRow"><input type="checkbox" id="inAgree"> I have read the safety briefing</label>
+  <button class="go" id="inNext">Next</button><button class="ghost" id="inSkip">I know the controls: go to the safety briefing</button>
 </div></div>
 <div id="fps"></div>
 <script type="module" src="/src/main.ts"></script>

@@ -1,0 +1,32 @@
+{
+  "list": [
+    {
+      "id": "gold",
+      "label": "Gold",
+      "symbol": "Au",
+      "status": "play",
+      "line": "Orogenic quartz-vein gold"
+    },
+    {
+      "id": "copper",
+      "label": "Copper",
+      "symbol": "Cu",
+      "status": "soon",
+      "line": "Coming soon"
+    },
+    {
+      "id": "lithium",
+      "label": "Lithium",
+      "symbol": "Li",
+      "status": "soon",
+      "line": "Coming soon"
+    },
+    {
+      "id": "iron",
+      "label": "Iron ore",
+      "symbol": "Fe",
+      "status": "soon",
+      "line": "Coming soon"
+    }
+  ]
+}

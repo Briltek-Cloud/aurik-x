@@ -4,7 +4,7 @@ import { byId } from '../core/world';
 import { startFault } from '../systems/plant';
 export async function setupDevPanel(g: Game) {
   const { default: GUI } = await import('lil-gui');
-  const gui = new GUI({ title: 'Aurik X · dev' });
+  const gui = new GUI({ title: 'Aurik · dev' });
   const t = g.theme, ap = () => g.stage.applyTheme(t);
   const look = gui.addFolder('Look (theme.json)');
   look.addColor(t.sky, 'top').name('sky top').onChange(ap); look.addColor(t.sky, 'horizon').name('horizon').onChange(ap); look.addColor(t.fog, 'color').name('fog').onChange(ap);

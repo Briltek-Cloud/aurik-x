@@ -39,7 +39,7 @@ export const FlagsSchema = obj({
   waypointArrow: bool(true, 'flags.waypointArrow'), equipmentTags: bool(true, 'flags.equipmentTags'),
   dust: bool(true, 'flags.dust'), grass: bool(true, 'flags.grass'), bloom: bool(true, 'flags.bloom'),
   feedback: bool(true, 'flags.feedback'), requireSignIn: bool(true, 'flags.requireSignIn'),
-  allowedParents: fb(z.array(z.string()), ['https://aurikprime.com', 'https://www.aurikprime.com'], 'flags.allowedParents'), signInUrl: str('https://aurikprime.com/aurik-x/app', 'flags.signInUrl'), membershipUrl: str('https://aurikprime.com/membership', 'flags.membershipUrl'), freePlans: fb(z.array(z.string()), ['free'], 'flags.freePlans'),
+  allowedParents: fb(z.array(z.string()), ['https://aurikprime.com', 'https://www.aurikprime.com'], 'flags.allowedParents'), signInUrl: str('https://aurikprime.com/aurik-x/app', 'flags.signInUrl'), membershipUrl: str('https://aurikprime.com/membership', 'flags.membershipUrl'), freePlans: fb(z.array(z.string()), ['free'], 'flags.freePlans'), paywall: bool(false, 'flags.paywall'), paidFeatures: fb(z.array(z.string()), ['expert', 'nightShifts', 'skillUnlimited', 'rankedBoards', 'reportDownload', 'multiplayer', 'teamCodes'], 'flags.paidFeatures'),
   playerToggles: fb(z.array(z.string()), ['music', 'voice', 'captions'], 'flags.playerToggles'),
 });
 export type Flags = z.infer<typeof FlagsSchema>;
@@ -124,5 +124,11 @@ export const AchievementsSchema = obj({ list: list(Ach, 'achievements.list') });
 export type Achievement = z.infer<typeof Ach>;
 
 // ---------- home screen: one card per simulator in the gold value chain ----------
-const StageCard = z.object({ id: z.string(), title: z.string(), line: z.string(), icon: z.string(), status: z.enum(['play', 'soon']) });
+const StageCard = z.object({ id: z.string(), title: z.string(), line: z.string(), icon: z.string(), status: z.enum(['play', 'soon']), hook: z.string().default('') });
 export const StagesSchema = obj({ tagline: str('', 'stages.tagline'), list: list(StageCard, 'stages.list') });
+
+// ---------- minerals (the mineral template) and the induction before every shift ----------
+const Mineral = z.object({ id: z.string(), label: z.string(), symbol: z.string(), status: z.enum(['play', 'soon']), line: z.string() });
+export const MineralsSchema = obj({ list: list(Mineral, 'minerals.list') });
+const Page = z.object({ title: z.string(), points: z.array(z.string()) });
+export const InductionSchema = obj({ game: z.array(Page).default([]), stages: z.record(z.object({ stage: Page, safety: Page })).default({}) });

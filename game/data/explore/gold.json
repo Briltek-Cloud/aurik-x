@@ -1,0 +1,56 @@
+{
+  "mineral": "gold",
+  "label": "Gold",
+  "deposit": "Orogenic quartz-vein gold along a shear zone",
+  "units": { "soil": "ppb Au", "drill": "g/t Au" },
+  "grid": 12,
+  "cellMeters": 100,
+  "economicGrade": 1.5,
+  "noDepositChance": { "starter": 0, "operator": 0.15, "expert": 0.25 },
+  "rocks": [
+    { "id": "greenstone", "label": "Greenstone (old volcanic rock)", "color": "#5c7a4e", "host": true },
+    { "id": "granite", "label": "Granite", "color": "#d8b48c", "host": false },
+    { "id": "sediment", "label": "Sedimentary rock", "color": "#b08d5e", "host": false }
+  ],
+  "licence": { "cost": 5000, "days": 2 },
+  "community": { "cost": 1500, "days": 1 },
+  "baseline": { "cost": 2500, "days": 1 },
+  "surveys": [
+    { "id": "geomap", "label": "Public geology map", "cost": 0, "days": 0, "layer": "rocks", "text": "Free government map of the rock types. Gold here sits in greenstone, near a shear zone." },
+    { "id": "satellite", "label": "Satellite image", "cost": 2000, "days": 0, "layer": "alteration", "text": "Shows colour changes in the soil and rock (alteration) that can sit above gold." },
+    { "id": "drone_mag", "label": "Drone magnetics", "cost": 12000, "days": 1, "layer": "mag", "text": "A drone measures the rock's magnetism. Shear zones that carry gold often show as a magnetic low line." }
+  ],
+  "sampling": {
+    "soil": { "label": "Soil sample", "cost": 150, "perDay": 10, "labDays": 2 },
+    "rock": { "label": "Rock chip sample", "cost": 250, "perDay": 6, "labDays": 2 }
+  },
+  "drilling": {
+    "rc": { "label": "RC drilling", "cost": 9000, "days": 1, "depth": 80, "text": "Reverse circulation: cheaper and faster. Returns rock chips and good assays, but no intact core." },
+    "diamond": { "label": "Diamond core", "cost": 22000, "days": 2, "depth": 100, "text": "Slower and dearer. Returns a solid core so you can see the veins, faults and rock." }
+  },
+  "cleanup": [
+    { "id": "plug", "label": "Plug and cap every drill hole", "cost": 400, "perHole": true },
+    { "id": "rehab", "label": "Restore drill pads and tracks", "cost": 3000 },
+    { "id": "waste", "label": "Remove fuel, waste and sample bags", "cost": 1000 },
+    { "id": "report", "label": "Report results back to the community", "cost": 0 }
+  ],
+  "difficulty": {
+    "starter": { "budget": 160000, "days": 32, "problems": 1, "noise": 0.5, "hints": true, "showProblems": true, "falseAnomalies": 0 },
+    "operator": { "budget": 125000, "days": 26, "problems": 3, "noise": 1.0, "hints": false, "showProblems": true, "falseAnomalies": 1 },
+    "expert": { "budget": 100000, "days": 22, "problems": 5, "noise": 1.5, "hints": false, "showProblems": false, "falseAnomalies": 2 }
+  },
+  "problems": [
+    { "id": "steep", "part": "land", "label": "Steep ground", "text": "Part of the block is steep and rocky. Drilling there costs 50% more and takes an extra day.", "weight": 1 },
+    { "id": "deep_cover", "part": "land", "label": "Deep soil cover", "text": "Thick soil hides the rock, so soil results are weaker. Trust trends and drilling more than single soil numbers.", "weight": 0.7 },
+    { "id": "river", "part": "access", "label": "Seasonal river", "text": "A river cuts the block. Before working on the far side you must build a crossing ($4,000, 1 day).", "weight": 0.9 },
+    { "id": "licence_delay", "part": "permits", "label": "Licence delay", "text": "The licence office is slow: the licence takes 4 extra days.", "weight": 0.8 },
+    { "id": "objection", "part": "community", "label": "Farmed land", "text": "A family farms some squares. Agree access with them at the community meeting before working there.", "weight": 1 },
+    { "id": "sacred", "part": "community", "label": "Sacred site", "text": "One area is a sacred site. It must not be disturbed at all.", "weight": 0.7 },
+    { "id": "rain", "part": "weather", "label": "Early rains", "text": "Rain will stop field work and drilling on some days.", "weight": 1 },
+    { "id": "lab_delay", "part": "lab", "label": "Lab backlog", "text": "The lab is busy: results take 3 extra days.", "weight": 0.8 },
+    { "id": "contamination", "part": "lab", "label": "Old workings", "text": "Old artisanal diggings can contaminate nearby soil samples and make a false hot spot.", "weight": 0.8 },
+    { "id": "fault_offset", "part": "geology", "label": "Fault offset", "text": "A fault has shifted the vein sideways part of the way along. Follow the structure, not a straight line.", "weight": 0.8 },
+    { "id": "nugget", "part": "geology", "label": "Nuggety gold", "text": "The gold is patchy: single assays jump around, so look at several holes before deciding.", "weight": 0.8 },
+    { "id": "broken_ground", "part": "drilling", "label": "Broken ground", "text": "The rock is broken near the shear. RC holes there may be lost; diamond core copes better.", "weight": 0.8 }
+  ]
+}

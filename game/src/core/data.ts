@@ -6,7 +6,9 @@ import progressionRaw from '../../data/progression.json';
 import tutorialRaw from '../../data/tutorial.json';
 import achievementsRaw from '../../data/achievements.json';
 import stagesRaw from '../../data/stages.json';
-import { ThemeSchema, FlagsSchema, DifficultySchema, ScenarioSchema, ProgressionSchema, TutorialSchema, AchievementsSchema, StagesSchema, parse } from './config';
+import mineralsRaw from '../../data/minerals.json';
+import inductionRaw from '../../data/induction.json';
+import { ThemeSchema, FlagsSchema, DifficultySchema, ScenarioSchema, ProgressionSchema, TutorialSchema, AchievementsSchema, StagesSchema, MineralsSchema, InductionSchema, parse } from './config';
 
 const diffFiles = import.meta.glob('../../data/difficulty/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 const scenFiles = import.meta.glob('../../data/scenarios/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
@@ -20,6 +22,8 @@ export const progression = parse(ProgressionSchema, progressionRaw, 'progression
 export const tutorial = parse(TutorialSchema, tutorialRaw, 'tutorial.json');
 export const achievements = parse(AchievementsSchema, achievementsRaw, 'achievements.json');
 export const stages = parse(StagesSchema, stagesRaw, 'stages.json');
+export const minerals = parse(MineralsSchema, mineralsRaw, 'minerals.json');
+export const induction = parse(InductionSchema, inductionRaw, 'induction.json');
 export const difficulties = Object.fromEntries(Object.entries(rawDiffs).map(([k, v]) => [k, parse(DifficultySchema, v, `difficulty/${k}.json`)]));
 export const scenarios = Object.fromEntries(Object.entries(rawScens).map(([k, v]) => [k, parse(ScenarioSchema, v, `scenarios/${k}.json`)]));
 export const DIFFICULTY_ORDER = ['starter', 'operator', 'expert'].filter((k) => difficulties[k]);
