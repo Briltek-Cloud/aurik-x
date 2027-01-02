@@ -96,3 +96,4 @@ Newest at the bottom. Owner: Tekena.
 - **Leaderboards** (per player + homepage chart) and **multiplayer** (about 10 per plant) planned.
 - **Versions:** dev first, production only when Tekena asks in the chat.
 - **No new voice or video for now:** on-screen prompts and simple sounds until the design is approved.
+- **Skills (18:06):** retryable skill tests inside every stage (equipment selection, equipment handling, plant design, mine design), each with its own badges and leaderboard; choices are run through the simulation to test efficiency. First skill: Exploration equipment selection.

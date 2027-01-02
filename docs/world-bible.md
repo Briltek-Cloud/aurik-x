@@ -40,8 +40,14 @@ Returning players can skip the first two; the safety briefing always shows.
 - **Difficulty tunes the generator:** how many problems, how severe, how hidden the clues are, time, money and help. Starter: one clear problem with hints. Expert: several stacked problems, subtle clues, no hints.
 - **Feedback loop:** most player feedback becomes a tweak to the generator's data (add a problem, change how often it appears, adjust difficulty) with no rebuild; only controls and visuals need code changes.
 
+## 0e0. Skills (Planned; first skill Dev in Exploration)
+Skills live inside every stage (not a separate stage): focused, retryable tests where the player is given options, builds or designs something, and the simulation runs their choices to measure how well it works.
+- **Skills:** equipment selection, equipment handling, plant design, mine design (more per stage as they are added).
+- **Each skill** has its own score, badges and leaderboard (for example "top equipment selector in Exploration").
+- **First skill (Dev):** Exploration equipment selection: choosing the right surveys and drilling method for the ground in each shift, scored in the shift report.
+
 ## 0e. Leaderboards (Planned, website)
-Today Aurik is single-player with personal bests, badges and mastery. Planned: each player's rank, and a public leaderboard chart on the homepage; per stage and difficulty; weekly and all-time; filter by country; nicknames only; scores checked by the server; shift codes for fair same-shift challenges.
+Today Aurik is single-player with personal bests, badges and mastery. Planned: each player's rank, and a public leaderboard chart on the homepage, plus one board per skill; per stage and difficulty; weekly and all-time; filter by country; nicknames only; scores checked by the server; shift codes for fair same-shift challenges.
 
 ## 0f. Multiplayer (Planned, after the Exploration MVP)
 Shared shifts with about 10 players per plant: the server owns the state (one source of truth); a player who drops resyncs or has their role covered; roles such as blower, lime and supervisor; everyone loads the same shift from one code so only actions travel; runs on the website backend's cloud allowance.
