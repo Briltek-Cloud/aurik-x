@@ -22,6 +22,14 @@ Session: 2 Jan 2027, Tekena with Ester (industry user). Held for Tekena's review
 - **Difficulty tunes the generator:** number of problems, severity, how hidden the clues are, time and help. Starter: one clear problem with hints. Expert: several stacked problems, subtle clues, no hints.
 - **Feedback loop:** most player feedback becomes a tweak to the generator's data (add a problem, change how often it appears, adjust difficulty) with no rebuild; only controls and visuals need code changes.
 
+## Multiplayer (to include in the build)
+- Shared shifts, about **10 players per plant**.
+- **One source of truth:** the server (or one host) owns the plant state; everyone else sees its updates, so two players can't change the same pump differently.
+- **Weak connections:** a player who drops mid-shift resyncs on return, or their role is covered.
+- **Roles:** e.g. one on the blower, one on lime, a supervisor, so players work together.
+- **Shift codes:** everyone loads the same generated shift from one code, so only player actions travel.
+- **Cost:** live updates run through the website backend's cloud allowance; about 10 players per plant is light.
+
 ## Exploration module (from Ester)
 Ester wants it real and relatable: the whole pipeline, hands-on, as if on site.
 - **Journey:** getting to the site; permits and licence; landowners and community.
