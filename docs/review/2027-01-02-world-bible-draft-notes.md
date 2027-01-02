@@ -20,6 +20,13 @@ Session: 2 Jan 2027, Tekena with Ester (industry user). Held for Tekena's review
 3. Male and female character options (already live: male based on Tekena, female based on Ester; keep).
 4. Controls are hard to find: an **induction at the start of every shift**.
 
+## Build order
+- **The MVP is the Exploration module.** Processing (the leach plant) stays live as the current demo.
+
+## Mineral template (every module)
+- Opening any module, the first step is **select your mineral**; only **gold** for now, others shown as coming soon.
+- Build every module as a **template**: mineral-specific things (rock types, assay values, equipment choices, problems, prices) live in data files per mineral, so adding copper or lithium later means adding data, not rebuilding the module.
+
 ## Design rules for every module
 - **A key exciting hook** in every module.
 - **Replayable**, never one-and-done.
