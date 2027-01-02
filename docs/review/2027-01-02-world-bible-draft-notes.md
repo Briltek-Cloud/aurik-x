@@ -5,6 +5,7 @@ Session: 2 Jan 2027, Tekena with Ester (industry user). Held for Tekena's review
 1. **Beauty:** extremely beautiful, lively, professional, as 3D as possible.
 2. **Speed:** never laggy; it is a web app used by people on very bad internet. If it's slow, people give up.
 3. **Storage:** always compress at high quality. Images, video, animation and audio (including ElevenLabs output) must be as small in kilobytes as possible while still looking and sounding sharp (aim for high resolution at a small file size). Suggested practice: modern formats (WebP/AVIF images, Opus audio, compressed GPU textures and meshes), the right size per device, load only what the shift needs.
+   - **The Pinterest approach (use it):** every image stored in several sizes and the device gets the smallest one that looks sharp on its screen; modern formats (WebP/AVIF); a tiny blurred preview or the image's main colour shows instantly, then the sharp version fades in; images load only when they scroll into view; files served from a fast CDN near the user.
 4. **Mobile (future):** the web app already runs on phones; next step an installable version (add to home screen, works offline once loaded); later the same code wrapped for the Play Store and App Store.
 
 ## Product updates (pasted by Tekena)
