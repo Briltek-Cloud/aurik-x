@@ -6,7 +6,13 @@ Session: 2 Jan 2027, Tekena with Ester (industry user). Held for Tekena's review
 2. **Speed:** never laggy; it is a web app used by people on very bad internet. If it's slow, people give up.
 3. **Storage:** always compress at high quality. Images, video, animation and audio (including ElevenLabs output) must be as small in kilobytes as possible while still looking and sounding sharp (aim for high resolution at a small file size). Suggested practice: modern formats (WebP/AVIF images, Opus audio, compressed GPU textures and meshes), the right size per device, load only what the shift needs.
    - **The Pinterest approach (use it):** every image stored in several sizes and the device gets the smallest one that looks sharp on its screen; modern formats (WebP/AVIF); a tiny blurred preview or the image's main colour shows instantly, then the sharp version fades in; images load only when they scroll into view; files served from a fast CDN near the user.
-4. **Mobile (future):** the web app already runs on phones; next step an installable version (add to home screen, works offline once loaded); later the same code wrapped for the Play Store and App Store.
+4. **Accuracy:** every number traceable to a source; teaching values labelled as teaching-only.
+5. **Fun:** learning must feel like a game, or people won't come back.
+6. **Works on bad internet:** loads in small pieces; plays offline once a shift has loaded.
+7. **Safety first:** never teach an unsafe shortcut.
+8. **Privacy and security:** player data stays safe; public pages show nicknames only.
+9. **Easy to pick up:** a new player understands it in the first minute, through the induction (below).
+10. **Mobile (future):** the web app already runs on phones; next step an installable version (add to home screen, works offline once loaded); later the same code wrapped for the Play Store and App Store.
 
 ## Product updates (pasted by Tekena)
 1. Drop the X from the simulator branding everywhere: call it **Aurik**.
@@ -28,6 +34,17 @@ Session: 2 Jan 2027, Tekena with Ester (industry user). Held for Tekena's review
 - **Shift code:** every shift has a code so players can replay or share the exact same one.
 - **Difficulty tunes the generator:** number of problems, severity, how hidden the clues are, time and help. Starter: one clear problem with hints. Expert: several stacked problems, subtle clues, no hints.
 - **Feedback loop:** most player feedback becomes a tweak to the generator's data (add a problem, change how often it appears, adjust difficulty) with no rebuild; only controls and visuals need code changes.
+
+## Induction (start of every module and every shift)
+- **Game induction:** where the controls are and how to play (the fix for "hard to know where controls are").
+- **Stage induction:** what this stage is, the equipment and the goal.
+- **Safety briefing:** the PPE and hazards for this stage, every time.
+- Short and skippable for returning players, but the safety briefing always shows.
+
+## Leaderboards (to include in the build)
+- Today Aurik is single-player with personal bests, badges and mastery; no competition yet.
+- Add a **leaderboard for every player** (their rank) and a **public leaderboard chart on the homepage**.
+- Suggested: per stage and difficulty; weekly and all-time; filter by country (worldwide brand); nicknames only; scores checked by the server so no cheating; shift codes allow fair "same shift" challenges.
 
 ## Multiplayer (to include in the build)
 - Shared shifts, about **10 players per plant**.
