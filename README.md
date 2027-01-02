@@ -40,3 +40,8 @@ Open `?q=low|med|high` to force a quality level.
 - Teaching model, not plant design: every number has a source (see PLAN.md › Process model and sources).
 - No physical products, no invented data, no credentials in this repo.
 - Keep Aurik separate from BrilSheet/Briltek business content (Polar items: `brand=aurik-prime`).
+
+## Versions: dev and production
+- **dev branch → /dev** (the development version; Tekena opens it from the website admin page). All new work goes here first.
+- **main branch → site root** (production; what players see). Changes only when Tekena asks in the chat: `git checkout main && git merge --ff-only dev && git push`.
+- **Rollback:** run the "Test and deploy" workflow by hand with a `release-N` tag to put an earlier production release back.

@@ -1,49 +1,69 @@
-name: Test and deploy Aurik X
+name: Test and deploy Aurik (production + dev)
+# Production = main branch, served at the site root (what players see).
+# Dev = dev branch, served at /dev (only Tekena opens it, from the website admin page).
+# Every push to either branch tests and builds BOTH, then publishes them together.
+# Production changes only when main changes; Tekena decides when dev is merged into main.
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
     paths: ['game/**', '.github/workflows/pages.yml']
   workflow_dispatch:
     inputs:
       ref:
-        description: 'Release tag to (re)deploy, e.g. release-12 (leave empty for latest main)'
+        description: 'Production release tag to (re)deploy, e.g. release-12 (leave empty for latest main)'
         required: false
 permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:
-  test-build:
+  build:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: game } }
+    strategy:
+      fail-fast: true
+      matrix:
+        target: [prod, dev]
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ github.event.inputs.ref || github.sha }}' }
+        with:
+          ref: ${{ matrix.target == 'prod' && (github.event.inputs.ref || 'main') || 'dev' }}
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm, cache-dependency-path: game/package-lock.json }
       - run: npm ci
+        working-directory: game
       - name: Type check
         run: npm run typecheck
-      - name: Unit tests (data files, chemistry, scoring, safety net)
+        working-directory: game
+      - name: Unit tests
         run: npm test
+        working-directory: game
       - name: Build
         run: npm run build
+        working-directory: game
       - name: Smoke test at 1440x900 and 390x844
         run: npx playwright install --with-deps chromium && npm run smoke
+        working-directory: game
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: screenshots, path: game/tests/out }
-      - run: touch dist/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: game/dist }
+        with: { name: 'screenshots-${{ matrix.target }}', path: game/tests/out }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'site-${{ matrix.target }}', path: game/dist }
   deploy:
-    needs: test-build
+    needs: build
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
+      - uses: actions/download-artifact@v4
+        with: { name: site-prod, path: site }
+      - uses: actions/download-artifact@v4
+        with: { name: site-dev, path: site/dev }
+      - run: touch site/.nojekyll
       - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
       - id: d
         uses: actions/deploy-pages@v4
       - uses: actions/checkout@v4
-        if: github.event.inputs.ref == ''
-      - name: Tag this release (for one-step rollback)
-        if: github.event.inputs.ref == ''
+        if: github.ref == 'refs/heads/main' && github.event.inputs.ref == ''
+      - name: Tag this production release (for one-step rollback)
+        if: github.ref == 'refs/heads/main' && github.event.inputs.ref == ''
         run: git tag "release-${{ github.run_number }}" && git push origin "release-${{ github.run_number }}"
