@@ -84,3 +84,15 @@ Newest at the bottom. Owner: Tekena.
 - **Global wording (11:45):** day-shift intro no longer names a country ("out in the bush"), in line with the worldwide brand.
 - **Aurik X page hero (12:14):** exactly two buttons: "Try the demo" (free guided shift) and "Join the waitlist" (full launch 2027, new aurikx_waitlist table, admin export). Removed "Explore the five stages" and the members-feedback line under the buttons.
 - **Aurik X page redesign (14:00):** owner approved a Samsung/DJI-style product page merged with the current Aurik Prime design (Inter + Cinzel headings, #121212, gold gradient, 14px radius): sticky product bar, hero with real 3D gold-bar X render, day/night image cards, specs numbers, six stages, future-ready section, FAQ, closing band. Two buttons throughout: Try the demo, Join the waitlist.
+
+## 2027-01-02 (session with Ester)
+- **Name:** the simulator is called **Aurik** (no X) everywhere players see it; the company stays Aurik Prime.
+- **Core expectations** at the top of the world bible: beauty, speed, storage (Pinterest-style image delivery), accuracy, fun, bad internet, safety first, privacy, easy to pick up, mobile later.
+- **Select your mineral** first in every module (gold only now); every module built as a mineral template.
+- **Induction at every shift:** game, stage and safety briefing (safety never skippable).
+- **Module rules:** a hook, replayable, ~5 active current sources per module (sources → topics → information → problems), modern methods.
+- **Core engine: procedural generation** with always-solvable shifts, shareable shift codes, difficulty tuning the generator, feedback handled by tweaking generator data.
+- **Build order:** Exploration is the MVP; Processing stays live as the demo.
+- **Leaderboards** (per player + homepage chart) and **multiplayer** (about 10 per plant) planned.
+- **Versions:** dev first, production only when Tekena asks in the chat.
+- **No new voice or video for now:** on-screen prompts and simple sounds until the design is approved.
