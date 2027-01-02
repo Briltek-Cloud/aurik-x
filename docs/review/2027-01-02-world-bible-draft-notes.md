@@ -1,0 +1,41 @@
+# Draft notes for the world bible (NOT approved yet)
+Session: 2 Jan 2027, Tekena with Ester (industry user). Held for Tekena's review at the end of the session; nothing here is in the world bible until he approves it.
+
+## Product updates (pasted by Tekena)
+1. Drop the X from the simulator branding everywhere: call it **Aurik**.
+2. Entering a stage, the first prompt is **pick your mineral** (gold only for now). The simulator covers mining, not only gold.
+3. Male and female character options (already live: male based on Tekena, female based on Ester; keep).
+4. Controls are hard to find: an **induction at the start of every shift**.
+
+## Design rules for every module
+- **A key exciting hook** in every module.
+- **Replayable**, never one-and-done.
+- **Sources → topics → information → problems:** each module picks about **5 top, active, current sources** (searched widely, still being updated), keeps watching them, and builds its topics from them; topics give the information; information gives the problems.
+- A standard industry textbook per module is used only as a **topic checklist** (taught in our own words and scenes, never copied). Likely references: Exploration, *Introduction to Mineral Exploration* (Moon, Whateley, Evans); Mining, *SME Mining Engineering Handbook*; Processing, *Wills' Mineral Processing Technology* and *The Chemistry of Gold Extraction* (Marsden and House).
+- **Modern and advanced:** methods come from current industry practice (drone surveys, AI targeting, today's drilling tech); old methods only where still genuinely used.
+
+## Core engine: Procedural Generation (new world bible section)
+- Every part of a stage (e.g. the land in exploration) has its own **list of things that can go wrong** (e.g. topography, location).
+- At the start of every shift the engine **randomly picks and tweaks** problems across all parts of that stage, so no two shifts are the same.
+- **Always solvable and fair** for the chosen difficulty.
+- **Shift code:** every shift has a code so players can replay or share the exact same one.
+- **Difficulty tunes the generator:** number of problems, severity, how hidden the clues are, time and help. Starter: one clear problem with hints. Expert: several stacked problems, subtle clues, no hints.
+- **Feedback loop:** most player feedback becomes a tweak to the generator's data (add a problem, change how often it appears, adjust difficulty) with no rebuild; only controls and visuals need code changes.
+
+## Exploration module (from Ester)
+Ester wants it real and relatable: the whole pipeline, hands-on, as if on site.
+- **Journey:** getting to the site; permits and licence; landowners and community.
+- **From above first:** satellite images, geology maps, drone surveys, studying the soil and soil types before going deep.
+- **Mapping on foot:** rock types, veins, faults.
+- **Drilling:** choose the method (diamond core, RC / rotary percussion and others), run the drilling, get cores.
+- **Samples and lab:** collect soil and rock samples, send to the lab, read the assays.
+- **Interpretation (most important to Ester):** what the cores and results mean; drilling without interpreting has no value.
+- **Safety and environment:** safe drilling, cleaning up the site.
+- **Time and weather:** rain stops work; the budget clock runs.
+- **Hook:** a hidden deposit, a limited budget, choose where to drill, the payoff is whether you find the gold.
+- **Replayability:** the ground underneath is different every game.
+- **Result:** report what you found, how big, and whether it is worth mining; then scored.
+
+## Open questions for review
+- Renaming to "Aurik": the company is "Aurik Prime", the repo, website pages (/aurik-x), the gold-bar X logo, the waitlist and today's social posts all say "Aurik X". Confirm the new name and whether the X logo stays.
+- "Mining, not only gold": confirm the mineral list shown as coming soon.
