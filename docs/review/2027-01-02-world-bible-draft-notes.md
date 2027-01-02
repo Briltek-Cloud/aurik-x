@@ -1,6 +1,12 @@
 # Draft notes for the world bible (NOT approved yet)
 Session: 2 Jan 2027, Tekena with Ester (industry user). Held for Tekena's review at the end of the session; nothing here is in the world bible until he approves it.
 
+## Core expectations (to sit at the TOP of the world bible, above everything)
+1. **Beauty:** extremely beautiful, lively, professional, as 3D as possible.
+2. **Speed:** never laggy; it is a web app used by people on very bad internet. If it's slow, people give up.
+3. **Storage:** always compress at high quality. Images, video, animation and audio (including ElevenLabs output) must be as small in kilobytes as possible while still looking and sounding sharp (aim for high resolution at a small file size). Suggested practice: modern formats (WebP/AVIF images, Opus audio, compressed GPU textures and meshes), the right size per device, load only what the shift needs.
+4. **Mobile (future):** the web app already runs on phones; next step an installable version (add to home screen, works offline once loaded); later the same code wrapped for the Play Store and App Store.
+
 ## Product updates (pasted by Tekena)
 1. Drop the X from the simulator branding everywhere: call it **Aurik**.
 2. Entering a stage, the first prompt is **pick your mineral** (gold only for now). The simulator covers mining, not only gold.
